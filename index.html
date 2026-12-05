@@ -808,43 +808,71 @@
            🚀 이용 동기 자극용 비주얼 (도서 통계 양식)
            ========================================== */
         .stats-container {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
             background: #f7f4eb;
             border: 1px solid var(--panel-border);
             border-radius: 12px;
-            padding: 2.5rem 2rem;
+            padding: 2.25rem 1.75rem;
             margin-bottom: 4rem;
             text-align: center;
         }
 
         .stat-item {
-            flex: 1;
-            min-width: 200px;
+            min-width: 0;
+            padding: 0.25rem 0.75rem;
+            position: relative;
+        }
+
+        .stat-item + .stat-item {
+            border-left: 1px solid var(--panel-border);
+        }
+
+        @media (max-width: 992px) {
+            .stats-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .stat-item + .stat-item {
+                border-left: none;
+            }
+            .stat-item {
+                background: #ffffff;
+                border: 1px solid var(--panel-border);
+                border-radius: 8px;
+                padding: 1.25rem 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
         }
 
         .stat-number {
             font-family: var(--font-english);
-            font-size: 3.2rem;
+            font-size: 2.55rem;
             font-weight: 800;
-            line-height: 1;
-            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            margin-bottom: 0.55rem;
             color: var(--accent-cyan);
+            white-space: nowrap;
         }
 
         .stat-label {
             font-family: var(--font-title);
             font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 0.25rem;
+            font-size: 1.02rem;
+            margin-bottom: 0.3rem;
             color: var(--text-primary);
+            word-break: keep-all;
         }
 
         .stat-desc {
             font-size: 0.85rem;
             color: var(--text-secondary);
+            word-break: keep-all;
         }
 
         /* ==========================================
@@ -1079,7 +1107,7 @@
             outline-offset: 3px;
         }
 
-        /* 6번 큰 단추 2개(설치 설명서·시뮬레이터): 좁은 화면에서는 폭을 채우고 여백을 줄인다 */
+        /* 7번 큰 단추 2개(설치 설명서·시뮬레이터): 좁은 화면에서는 폭을 채우고 여백을 줄인다 */
         .install-guide .install-actions a.install-cta-btn {
             padding: 1rem 2.5rem;
             font-size: 1.1rem;
@@ -1108,7 +1136,7 @@
             }
         }
 
-        /* 6번: 설치 후 첫 40분 실습 시뮬레이터 바로가기 */
+        /* 7번: 설치 후 첫 40분 실습 시뮬레이터 바로가기 */
         .sim-launch {
             margin-top: 2.5rem;
             padding-top: 2rem;
@@ -1186,7 +1214,7 @@
             }
         }
 
-        /* 7번: 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (이 페이지 안에서 바로 재생) */
+        /* 8번: 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (이 페이지 안에서 바로 재생) */
         .guide-video {
             margin-top: 0.5rem;
             background: #fffdf8;
@@ -1573,6 +1601,370 @@
             text-decoration: underline;
         }
 
+        /* ==========================================
+           5번: 개념기반 탐구 수업·평가 설계 도우미 (아날로그 도서 표·카드)
+           ========================================== */
+        #concept-inquiry .section-header p,
+        #concept-inquiry .install-summary,
+        #concept-inquiry .glass-card p,
+        #concept-inquiry .install-step p,
+        #concept-inquiry .install-alert {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        #concept-inquiry .mono {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .ci-spec-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .ci-spec-item {
+            background: #fdfbf7;
+            border: 1px solid var(--panel-border);
+            border-top: 3px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 1rem;
+            word-break: keep-all;
+        }
+
+        .ci-spec-kicker {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 0.35rem;
+        }
+
+        .ci-spec-val {
+            font-family: var(--font-title);
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+            line-height: 1.4;
+        }
+
+        .ci-spec-sub {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .ci-folder-map {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+        }
+
+        .ci-folder-card {
+            background: #fffdf8;
+            border: 1px solid var(--panel-border);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 0.95rem 1.05rem;
+            word-break: keep-all;
+        }
+
+        .ci-folder-card.student-zone {
+            border-left-color: var(--accent-cyan);
+            background: #fdf9f7;
+        }
+
+        .ci-folder-path {
+            display: inline-block;
+            font-family: var(--font-code);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: #f7f4eb;
+            border: 1px solid var(--panel-border);
+            border-radius: 4px;
+            padding: 0.12rem 0.45rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .ci-folder-card p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .ci-subhead {
+            font-family: var(--font-title);
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 2.75rem 0 0.55rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px double var(--panel-border);
+        }
+
+        .ci-sublead {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            word-break: keep-all;
+        }
+
+        .ci-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .ci-filter-btn {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            color: var(--text-secondary);
+            padding: 0.45rem 0.78rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .ci-filter-btn:hover {
+            color: var(--text-primary);
+            background: #f7f4eb;
+            border-color: var(--accent-purple);
+        }
+
+        .ci-filter-btn.active {
+            background: #f7f4eb;
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+            border-bottom-width: 3px;
+        }
+
+        .ci-filter-btn:focus-visible {
+            outline: 3px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        .ci-filter-status {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .ci-table-wrap {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            box-shadow: var(--shadow-neon);
+            margin-bottom: 1rem;
+        }
+
+        .ci-scroll-hint {
+            display: none;
+            font-size: 0.8rem;
+            color: var(--accent-purple);
+            margin-bottom: 0.45rem;
+        }
+
+        @media (max-width: 768px) {
+            .ci-scroll-hint {
+                display: block;
+            }
+        }
+
+        .ci-file-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .ci-file-table th,
+        .ci-file-table td {
+            border-bottom: 1px solid var(--panel-border);
+            padding: 0.8rem 0.85rem;
+            text-align: left;
+            vertical-align: top;
+            word-break: keep-all;
+        }
+
+        .ci-file-table thead th {
+            background: #f7f4eb;
+            font-family: var(--font-title);
+            font-weight: 800;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--panel-border);
+            white-space: nowrap;
+        }
+
+        .ci-file-table tbody tr:hover {
+            background: #fdfbf7;
+        }
+
+        .ci-file-table tbody tr.ci-hidden {
+            display: none;
+        }
+
+        .ci-file-name {
+            display: block;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .ci-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+            margin-right: 0.25rem;
+            vertical-align: middle;
+        }
+
+        .ci-tag-teacher {
+            background: #f7f4eb;
+            color: var(--accent-purple);
+            border: 1px solid var(--panel-border);
+        }
+
+        .ci-tag-student {
+            background: #fdf2f0;
+            color: var(--accent-cyan);
+            border: 1px solid #f5deda;
+        }
+
+        .ci-tag-school {
+            background: #f0f4f8;
+            color: #1e3a5f;
+            border: 1px solid #d0dbe5;
+        }
+
+        .ci-tag-auto {
+            background: #f4f6f0;
+            color: var(--accent-green);
+            border: 1px solid #e1e6d9;
+        }
+
+        .ci-cond {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.16rem 0.5rem;
+            border-radius: 4px;
+            line-height: 1.45;
+            white-space: nowrap;
+        }
+
+        .ci-cond-base {
+            background: #f4f6f0;
+            color: var(--accent-green);
+            border: 1px solid #d9e2cb;
+        }
+
+        .ci-cond-free {
+            background: #fdf2f0;
+            color: var(--accent-cyan);
+            border: 1px solid #f2cfc6;
+        }
+
+        .ci-cond-opt {
+            background: #f7f4eb;
+            color: var(--text-secondary);
+            border: 1px solid var(--panel-border);
+        }
+
+        .ci-table-footnote {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            background: #fdfbf7;
+            border: 1px dashed var(--panel-border);
+            border-radius: 8px;
+            padding: 0.85rem 1.05rem;
+            margin-bottom: 2.25rem;
+            line-height: 1.65;
+            word-break: keep-all;
+        }
+
+        .ci-workflow-cycle {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .ci-cycle-card {
+            background: #ffffff;
+            border: 1px solid var(--panel-border);
+            border-top: 3px solid var(--accent-green);
+            border-radius: 10px;
+            padding: 1.15rem 1.2rem;
+            word-break: keep-all;
+        }
+
+        .ci-cycle-card.step-1 { border-top-color: var(--accent-cyan); }
+        .ci-cycle-card.step-2 { border-top-color: var(--accent-purple); }
+        .ci-cycle-card.step-3 { border-top-color: var(--accent-green); }
+
+        .ci-cycle-card h4 {
+            font-family: var(--font-title);
+            font-size: 1.02rem;
+            color: var(--text-primary);
+            margin: 0.45rem 0 0.4rem;
+        }
+
+        .ci-cycle-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .ci-notice-box {
+            background: #f7f4eb;
+            border: 1px solid var(--panel-border);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 1.15rem 1.25rem;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            word-break: keep-all;
+        }
+
+        .ci-notice-box strong {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 992px) {
+            .ci-spec-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .ci-folder-map,
+            .ci-workflow-cycle {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .ci-spec-strip {
+                grid-template-columns: 1fr;
+            }
+            #concept-inquiry .install-ledger {
+                padding: 1.25rem 1rem;
+            }
+        }
+
         /* 미디어 쿼리 */
         @media (max-width: 992px) {
             .wrapper {
@@ -1614,9 +2006,10 @@
                 <li><a href="#excel-basics">2. 필수 데이터 상식</a></li>
                 <li><a href="#parallel-concept">3. 병렬처리 및 시험 출제</a></li>
                 <li><a href="#student-check">4. 학생부 자동화 점검</a></li>
-                <li><a href="#motivation">5. 기대효과 & 이점</a></li>
-                <li><a href="#install-guide">6. 설치·업데이트·40분 실습</a></li>
-                <li><a href="#video-guide">7. 안내 영상 및 전자책</a></li>
+                <li><a href="#concept-inquiry">5. 개념기반 수업·평가 설계</a></li>
+                <li><a href="#motivation">6. 기대효과 & 이점</a></li>
+                <li><a href="#install-guide">7. 설치·업데이트·40분 실습</a></li>
+                <li><a href="#video-guide">8. 안내 영상 및 전자책</a></li>
             </ul>
         </aside>
 
@@ -1654,7 +2047,7 @@
                     </li>
                     <li>
                         <strong>교사의 전문성이 커집니다</strong>
-                        반복 작업 시간을 줄이고 수업 설계, 평가 문항 개발, 학생 관찰 기록처럼 교사의 판단이 중요한 일에 더 집중할 수 있습니다.
+                        반복 작업 시간을 줄이고 개념기반 탐구 수업·평가 설계, 평가 문항 개발, 학생 관찰 기록처럼 교사의 판단이 중요한 일에 더 집중할 수 있습니다.
                     </li>
                     <li>
                         <strong>개인 정보 걱정을 줄입니다</strong>
@@ -2390,11 +2783,379 @@
                 </div>
                     </section>
 
-            <!-- 5. 이용 동기를 최대한 이끌어 낼 수 있는 기타 내용 보완 -->
+            <!-- 5. 올인원 교사 도우미 — 개념기반 탐구 수업·평가 설계 도우미 -->
+            <section id="concept-inquiry">
+                <div class="section-header">
+                    <h2>5. 올인원 교사 도우미 — 개념기반 탐구 수업·평가 설계 도우미</h2>
+                    <p>국가교육과정 성취기준과 IB MYP 개념기반 탐구 구조를 연결하여, 단원 설계서부터 차시별 지도안·활동지·수행평가·채점기준표까지 한 번에 설계하고 한글·워드·PDF·엑셀로 바로 내보냅니다.</p>
+                </div>
+
+                <!-- 핵심 사양 및 폴더 정리 개요 -->
+                <div class="install-ledger" style="margin-bottom: 2.25rem;">
+                    <div class="install-kicker">올인원 교사 도우미 v9.7 신규 통합 · 수업·평가 일괄 설계</div>
+                    <p class="install-summary">
+                        개념기반 탐구 수업이나 IB MYP 단원 계획서를 처음 준비할 때 가장 큰 부담은 <strong>성취기준 분석, 탐구 진술문 작성, 차시별 지도안·활동지, 수행평가 과제와 채점기준표, 학생용 인쇄물 분리</strong>까지 서로 연결된 수십 종의 문서를 일관되게 맞추는 일입니다.
+                        올인원 교사 도우미의 <strong>개념기반 탐구 수업·평가 설계 도우미</strong>는 교육부 고시 중·고등학교 국가교육과정과 학교 평가계획을 토대로, 하나의 설계에서 서로 어긋나지 않는 수업·평가 문서 세트를 자동 생성하고 폴더까지 깔끔하게 정리해 드립니다.
+                    </p>
+
+                    <div class="ci-spec-strip">
+                        <div class="ci-spec-item">
+                            <span class="ci-spec-kicker">기본 내장 교육과정</span>
+                            <div class="ci-spec-val">중·고 2022·2015 개정 4종 팩</div>
+                            <p class="ci-spec-sub">중학교 14개 교과(45분 차시), 고등학교 2022 개정 77과목·2015 개정 67과목(50분 차시, 직접 입력 과목 포함) 성취기준 기본 탑재</p>
+                        </div>
+                        <div class="ci-spec-item">
+                            <span class="ci-spec-kicker">학교 평가계획 자동 반영</span>
+                            <div class="ci-spec-val">7종 파일 · 추가 AI 요금 0원</div>
+                            <p class="ci-spec-sub"><span class="mono">PDF</span> · <span class="mono">HWPX</span> · <span class="mono">DOCX</span> · <span class="mono">XLSX</span> · <span class="mono">XLSM</span> · <span class="mono">TXT</span> · <span class="mono">MD</span> 첨부 시 합본에서도 과목만 자동 분리해 단원·비율·만점·채점기준·최소성취수준(40%) 반영</p>
+                        </div>
+                        <div class="ci-spec-item">
+                            <span class="ci-spec-kicker">평가업무도우미 자동 연동</span>
+                            <div class="ci-spec-val">AI 5모드 · 50% 배치 · 구독 0원</div>
+                            <p class="ci-spec-sub">평가업무도우미에 등록한 API 키(OpenAI·Google 선불/후불), <strong>지도안·활동지 50% 배치 할인</strong>(OpenAI·Google 선불), 유료 구독 로그인(Claude·ChatGPT)을 재입력 없이 연동 및 이 도우미 월간 사용량 독립 집계</p>
+                        </div>
+                        <div class="ci-spec-item">
+                            <span class="ci-spec-kicker">다중 파일 형식 출력</span>
+                            <div class="ci-spec-val">한글·워드·PDF·웹·엑셀 5종</div>
+                            <p class="ci-spec-sub">기본 한글(<span class="mono">HWPX</span>)+<span class="mono">PDF</span> 외 워드(<span class="mono">DOCX</span>)·웹(<span class="mono">HTML</span>)·엑셀(<span class="mono">XLSX</span>)을 한 번에 출력해 학교 결재·편집·인쇄에 바로 활용</p>
+                        </div>
+                    </div>
+
+                    <div class="install-alert" style="margin-bottom: 1rem;">
+                        <strong>📂 한 번의 내보내기로 교사용·학생용·원본 자료·수정본 백업 폴더가 자동 분리됩니다.</strong>
+                        실수로 교사용 채점기준이나 IB 전문용어가 학생 유인물에 섞여 배포되는 일을 구조적으로 막아 줍니다.
+                    </div>
+
+                    <div class="ci-folder-map">
+                        <div class="ci-folder-card">
+                            <span class="ci-folder-path">결과 폴더 맨 위 (교사용 · 심의 제출용)</span>
+                            <p>단원 설계서, 단원 계획서 1·2형, 차시 흐름표, 질문·스트랜드 표, 차시별 지도안, 평가 계획표, 채점기준표, 예시 답안, 이원목적분류표, 안내 문서(<span class="mono">00_먼저 읽어 주세요.html</span>)가 정리됩니다.</p>
+                        </div>
+                        <div class="ci-folder-card student-zone">
+                            <span class="ci-folder-path">학생용 문서(나눠 주기 전 확인)/</span>
+                            <p>학생 활동지, 형성·자기·동료 평가지, 교과별 학생 양식, 수행평가 과제 안내문, 문항지, 듣기 활동지, 정보 과목 가상 자료(최대 8종)만 별도 분리되며 <strong>MYP·기준 A~D 등 교사용 전문용어를 자동 제거</strong>합니다.</p>
+                        </div>
+                        <div class="ci-folder-card">
+                            <span class="ci-folder-path">자료/ (시각·청각·수학 도형 원본)</span>
+                            <p>선택 생성한 수업 그림(<span class="mono">PNG·JPG·WEBP</span>), 영어·중국어 2인 대화 음성(<span class="mono">WAV</span>), AI 오류 없이 코드로 정밀 작도한 수학 도형·그래프(<span class="mono">PNG</span>) 원본이 별도 보관됩니다.</p>
+                        </div>
+                        <div class="ci-folder-card">
+                            <span class="ci-folder-path">이전본_YYYYMMDD_HHMMSS/ (자동 백업)</span>
+                            <p>선생님께서 한글·워드·엑셀 파일을 직접 수정한 뒤 다시 내보내기 하셔도 기존 수정본을 덮어쓰지 않고 날짜별 백업 폴더로 안전하게 옮겨 보존합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 생성 가능한 파일 전수 목록 -->
+                <h3 class="ci-subhead">📋 만들 수 있는 파일 전체 목록 (5개 묶음 · 24개 항목)</h3>
+                <p class="ci-sublead">
+                    단추를 눌러 필요한 문서 묶음만 골라 볼 수 있습니다. 기본 설계만 실행해도 단원·수업·평가 핵심 문서가 일괄 생성되며, 단원 설계서·수업 자료와 함께 선택하면 <strong>단원 계획서 1형·2형은 추가 AI 요금 없이</strong> 함께 만들어집니다(일부 설계에서는 차시 흐름 단계가 추가될 수 있음).
+                </p>
+
+                <div class="ci-filter-bar" role="group" aria-label="생성 파일 묶음별 필터">
+                    <button type="button" class="ci-filter-btn active" data-ci-filter="all" aria-pressed="true">전체 보기 (24)</button>
+                    <button type="button" class="ci-filter-btn" data-ci-filter="unit" aria-pressed="false">① 단원 설계·계획서 (5)</button>
+                    <button type="button" class="ci-filter-btn" data-ci-filter="lesson" aria-pressed="false">② 수업 직투입 자료 (5)</button>
+                    <button type="button" class="ci-filter-btn" data-ci-filter="assess" aria-pressed="false">③ 평가·심의 안전 문서 (7)</button>
+                    <button type="button" class="ci-filter-btn" data-ci-filter="media" aria-pressed="false">④ 시각·청각·교과 특화 (4)</button>
+                    <button type="button" class="ci-filter-btn" data-ci-filter="guard" aria-pressed="false">⑤ 안내·격리·보호 (3)</button>
+                </div>
+                <p id="ci-filter-status" class="ci-filter-status" role="status" aria-live="polite">현재 표시: 전체 24개 항목</p>
+                <p class="ci-scroll-hint" aria-hidden="true">↔ 표를 좌우로 밀어 전체 열을 확인하실 수 있습니다.</p>
+
+                <div class="ci-table-wrap">
+                    <table class="ci-file-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 11%;">분류</th>
+                                <th style="width: 23%;">만들어지는 파일 (대상)</th>
+                                <th style="width: 14%;">지원 형식</th>
+                                <th style="width: 17%;">생성 조건</th>
+                                <th style="width: 35%;">포함되는 핵심 내용과 현장 활용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ① 단원 설계·계획서 (5) -->
+                            <tr data-ci-cat="unit">
+                                <td><strong>① 단원 설계</strong></td>
+                                <td><span class="ci-file-name">개념기반 단원 설계서</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>IB MYP 3단계(탐구·실행·성찰) 한·영 병기 구조로 주요·관련 개념, 세계적 맥락, 탐구 진술문(SOI), 총괄 수행과제(GRASPS), 학습접근법(ATL)·교수접근법(ATT)·IB 학습자상, 개념기반 확장 설계를 일괄 정리</td>
+                            </tr>
+                            <tr data-ci-cat="unit">
+                                <td><strong>① 단원 설계</strong></td>
+                                <td><span class="ci-file-name">단원 계획서 1형 (요약형)</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-free">기본 · 추가비용 0원</span></td>
+                                <td>교과협의회·학교 공유용 간결 요약 표. 개념·질문·총괄과제·성취기준·사실/개념/논쟁 지식·차시 흐름·5범주 차별화·성찰 칸을 한눈에 정리(단원 설계서·수업 자료 포함 시 추가 AI 호출 0원; 일부 설계는 차시 흐름 단계 추가)</td>
+                            </tr>
+                            <tr data-ci-cat="unit">
+                                <td><strong>① 단원 설계</strong></td>
+                                <td><span class="ci-file-name">단원 계획서 2형 (단계형)</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-free">기본 · 추가비용 0원</span></td>
+                                <td>탐구(Inquiry)–실행(Action)–성찰(Reflection) 3단계 한·영 병기 구조화 단원 계획서. 교사·교과군·연계 단계(고1 MYP Year 5 / 고2~3 고교 심화 참고)와 내용·학습 과정 병합 표 제공(단원 설계서·수업 자료 포함 시 추가 AI 호출 0원)</td>
+                            </tr>
+                            <tr data-ci-cat="unit">
+                                <td><strong>① 단원 설계</strong></td>
+                                <td><span class="ci-file-name">차시 흐름표</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹·<strong>엑셀</strong></td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>가로형 전체 차시 로드맵. 차시·주차·탐구 단계·활동·형성평가·학습 증거·ATL·차별화를 한 표로 조망하며 엑셀에서 학사일정에 맞춰 바로 수정 가능</td>
+                            </tr>
+                            <tr data-ci-cat="unit">
+                                <td><strong>① 단원 설계</strong></td>
+                                <td><span class="ci-file-name">단원 질문·스트랜드 표</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>교실 게시·판서용 질문 지도. 탐구 진술문·단원 일반화·핵심 질문과 차시별 사실·개념·논쟁 질문 사다리를 인쇄해 수업 중 상시 참고</td>
+                            </tr>
+
+                            <!-- ② 수업 직투입 자료 (5) -->
+                            <tr data-ci-cat="lesson">
+                                <td><strong>② 수업 자료</strong></td>
+                                <td><span class="ci-file-name">45분 / 50분 차시별 지도안 (약안·세안)</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>중학교 45분·고등학교 50분 시수에 자동 맞춤. 차시별 도입·전개·정리(교사 발문·예상 반응·오개념·안전수칙)와 공개수업·동료장학용 대표 차시 세안(수업 의도·흐름 메모) 수록</td>
+                            </tr>
+                            <tr data-ci-cat="lesson">
+                                <td><strong>② 수업 자료</strong></td>
+                                <td><span class="ci-file-name">학생 활동지</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>학습목표·탐구 질문·탐구 전/후 생각 비교·읽기 자료·외국어 낱말 상자·안전수칙·답안 칸·차시 성찰까지 복사해 바로 수업에 투입 가능한 학생 활동지</td>
+                            </tr>
+                            <tr data-ci-cat="lesson">
+                                <td><strong>② 수업 자료</strong></td>
+                                <td><span class="ci-file-name">형성평가지 · 자기/동료 평가지 · 단원 성찰지</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>양식 목차, 차시별 배움 확인 카드, 복사 단위로 쪽나눔된 자기·동료 평가지, 프로젝트 점검표, 단원 마무리 성찰지를 한 묶음으로 제공</td>
+                            </tr>
+                            <tr data-ci-cat="lesson">
+                                <td><strong>② 수업 자료</strong></td>
+                                <td><span class="ci-file-name">교과별 학생 양식</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-opt">해당 교과 시 자동</span></td>
+                                <td>과학 실험 기록지, 예술 과정 일지, 체육 운동 기록지, 사회 조사 틀, 역사 사료 분석지, 지리 지도 작성지, 정보 코드·디버깅지, 디자인 주기지, 수학 풀이 점검지 등 교과 맞춤 탐구 양식</td>
+                            </tr>
+                            <tr data-ci-cat="lesson">
+                                <td><strong>② 수업 자료</strong></td>
+                                <td><span class="ci-file-name">교과별 교사 자료</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-opt">해당 교과 시 자동</span></td>
+                                <td>실험 준비물·실기 평가 진행 계획표, 외국어 언어 초점·활동지 답지, 작품 감상 안내, 교과 활동 틀과 평가 기준 대응표 제공</td>
+                            </tr>
+
+                            <!-- ③ 평가·심의 안전 문서 (7) -->
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">평가 계획표</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹·<strong>엑셀</strong></td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>수행·형성 평가 시기·반영 비율·만점·기본점수·평가 요소·채점 단계·학습 증거·피드백 계획·성취기준 매핑을 체계화(학생 명단·점수 칸은 넣지 않아 개인정보 분리 유지)</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">수행평가 과제 안내문</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>GRASPS 실생활 과제 시나리오·성공 기준·일정·실습 기록지·안전·AI 활용 안내 수록. 평가계획 준수 모드에서는 학교 확정 평가요소·채점기준 원문을 잠금 보존(새 설계에서는 형성과제만 안내)</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">채점기준표</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>준수 모드 시 학교 평가계획의 채점 단계 원문과 AI가 제안한 수업 관찰 지표를 명확히 분리 표기. 기본 교육과정 팩은 단일 파일로 깔끔하게 통합 정리(학교 전용 한컴 틀 탑재 시 영역별 파일 분리)</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">총괄 · 수행평가 문항지</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-opt">문항 설계 포함 시</span></td>
+                                <td>성적 미반영 연습용 총괄 문항지 또는 서·논술형 수행평가 문항지. 조건·자료 붙임 칸·분량 비례 답안 칸만 담아 정답 노출 없이 인쇄 가능</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">총괄 평가 예시 답안 · 채점 안내</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-opt">문항 설계 포함 시</span></td>
+                                <td>학생 문항지의 해당 번호를 대조 표기한 예시 답안·성취기준·채점기준·단계 배점 제공. 수학 문항은 문제만 다시 풀어 확인하는 <strong>정답 독립 검산 판정</strong> 포함</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">이원목적분류표</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-base">기본 생성</span></td>
+                                <td>단원 전체 성취기준별 내용(지식)과 행동(기능·행동영역), 배점, 문항 번호 매핑으로 평가 타당도와 성취기준 누락 여부를 즉시 검증</td>
+                            </tr>
+                            <tr data-ci-cat="assess">
+                                <td><strong>③ 평가 설계</strong></td>
+                                <td><span class="ci-file-name">학업성적관리위원회 심의용 제안서 (심의 전 초안)</span><span class="ci-tag ci-tag-school">심의 제출용</span></td>
+                                <td>한글·워드·PDF·웹</td>
+                                <td><span class="ci-cond ci-cond-opt">새 설계 + 제안서 선택 시</span></td>
+                                <td>새 설계 모드에서 주 문서로 심의용 제안서(또는 제안서+단원 설계서)를 고르면 현행↔새 설계 대조표, 학기 반영 비율 합계, 심의 확인사항을 자동 작성하며 학생용 문서에는 심의 전 초안 표지를 자동 부착</td>
+                            </tr>
+
+                            <!-- ④ 시각·청각·교과 특화 (4) -->
+                            <tr data-ci-cat="media">
+                                <td><strong>④ 시각·청각</strong></td>
+                                <td><span class="ci-file-name">그림 자료 문서 + 이미지 원본</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹 + <span class="mono">PNG·JPG·WEBP</span></td>
+                                <td><span class="ci-cond ci-cond-opt">API 키 + 그림 옵션 시</span></td>
+                                <td>수업 도입 자극 그림, 개념 예·비예 카드, 활동지 삽화, 외국어 어휘 카드를 'AI 가상 그림' 표기와 함께 생성해 PPT·활동지에 바로 활용</td>
+                            </tr>
+                            <tr data-ci-cat="media">
+                                <td><strong>④ 시각·청각</strong></td>
+                                <td><span class="ci-file-name">듣기 활동지 · 듣기 대본·정답 + 2인 대화 음성</span><span class="ci-tag ci-tag-student">학생용</span><span class="ci-tag ci-tag-teacher">교사용</span></td>
+                                <td>한글·워드·PDF·웹 + <span class="mono">WAV</span></td>
+                                <td><span class="ci-cond ci-cond-opt">영어·중국어 + Google 키</span></td>
+                                <td>학생용 듣기 활동지(어휘·중국어 병음·문항)와 교사용 화자 대사·해석·정답 근거, 그리고 실제 교실에서 틀 수 있는 2인 대화 음성 파일을 함께 생성</td>
+                            </tr>
+                            <tr data-ci-cat="media">
+                                <td><strong>④ 시각·청각</strong></td>
+                                <td><span class="ci-file-name">가상 자료 (수업용 데이터 시트)</span><span class="ci-tag ci-tag-student">학생용 폴더</span></td>
+                                <td><strong>엑셀</strong> (<span class="mono">XLSX</span>)</td>
+                                <td><span class="ci-cond ci-cond-opt">정보 과목 · 엑셀 선택 시</span></td>
+                                <td>정보·데이터 분석 탐구 수업에서 학생이 곧바로 실습할 수 있는 가상 데이터 표('실제 통계 아님' 명시, 수식 오작동 방지 처리)</td>
+                            </tr>
+                            <tr data-ci-cat="media">
+                                <td><strong>④ 시각·청각</strong></td>
+                                <td><span class="ci-file-name">수학 정밀 도형 · 그래프 이미지</span><span class="ci-tag ci-tag-auto">문서 자동 삽입</span></td>
+                                <td><span class="mono">PNG</span> (<span class="mono">자료/</span> 보관)</td>
+                                <td><span class="ci-cond ci-cond-opt">수학 도형·그래프 문항 시</span></td>
+                                <td>생성형 AI 그림에서 잦은 눈금·각도 왜곡 없이 프로그램 코드로 직접 작도한 좌표평면·삼각형·다각형·원·수직선을 활동지와 문항지에 정밀 삽입</td>
+                            </tr>
+
+                            <!-- ⑤ 폴더 안내·보호 파일 (3) -->
+                            <tr data-ci-cat="guard">
+                                <td><strong>⑤ 안내·보호</strong></td>
+                                <td><span class="ci-file-name">처음 읽는 안내서 &amp; 내보내기 확인 목록</span><span class="ci-tag ci-tag-auto">자동 생성</span></td>
+                                <td><span class="mono">HTML</span> · <span class="mono">TXT</span></td>
+                                <td><span class="ci-cond ci-cond-base">매 내보내기 자동</span></td>
+                                <td><span class="mono">00_먼저 읽어 주세요.html</span>과 확인 목록 텍스트에 폴더 지도, 생성 결과, 교사가 먼저 확인할 항목, IBO 비제휴 고지를 오프라인 한 화면으로 정리</td>
+                            </tr>
+                            <tr data-ci-cat="guard">
+                                <td><strong>⑤ 안내·보호</strong></td>
+                                <td><span class="ci-file-name">학생 공개 문서 용어 제거 · 개인정보 누출 검수</span><span class="ci-tag ci-tag-auto">자동 검수</span></td>
+                                <td>문서·표 파일 대상</td>
+                                <td><span class="ci-cond ci-cond-base">매 내보내기 자동</span></td>
+                                <td>학생용 폴더 문서(최대 8종)에서 <span class="mono">MYP</span>·기준 A~D 등 교사용 전문용어를 자동 제거하고, 내보내기 직전 문서·표 파일에서 학번·반 결합 이름 패턴과 파일명 내 학생 정보 누출 여부를 일괄 점검(단독 실명·PDF/그림 파일 제외)</td>
+                            </tr>
+                            <tr data-ci-cat="guard">
+                                <td><strong>⑤ 안내·보호</strong></td>
+                                <td><span class="ci-file-name">교사 수정본 자동 백업 &amp; 설계 이어하기 파일</span><span class="ci-tag ci-tag-auto">자동 보호</span></td>
+                                <td>백업 폴더 · 설계 저장 파일</td>
+                                <td><span class="ci-cond ci-cond-base">저장·재내보내기 자동</span></td>
+                                <td>수정된 파일은 재내보내기 시 <span class="mono">이전본_날짜/</span>로 자동 백업하고, 결과 폴더의 설계 상태 파일은 경로·인적사항을 제거한 안전 형식으로 저장해 다음 날 이어서 작업 가능</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="ci-table-footnote">
+                    <strong>안내 사항:</strong> ① 기본 제공되는 전국 공통 중·고 교육과정 4종 팩에서는 위 24개 항목을 내장 문서 생성 기능으로 바로 생성합니다(학교 전용 한글 결재 양식 팩이 별도 탑재된 환경에서는 학교 결재용 운영계획 <span class="mono">.hwpx</span>와 별지 검토표, 차시별 개별 한글 파일도 함께 생성됩니다). ② 엑셀(<span class="mono">XLSX</span>)은 <strong>평가 계획표·차시 흐름표</strong>(및 정보 과목 가상 자료) 전용이므로, 지도안·활동지·단원 계획서를 함께 받으시려면 한글(<span class="mono">HWPX</span>)·워드(<span class="mono">DOCX</span>)·<span class="mono">PDF</span>·웹(<span class="mono">HTML</span>) 중 하나 이상을 함께 선택해 주세요(워드 <span class="mono">.docx</span> 문서는 <span class="mono">PNG·JPG</span> 그림 삽입을 지원합니다). ③ <span class="mono">PDF</span> 변환은 Windows 기본 <strong>Microsoft Edge</strong>를 사용하며, <strong>배치 50% 절약 모드</strong>는 OpenAI API·Google AI Studio(선불)의 지도안·활동지 생성 단계에서 지원됩니다(Google Agent Platform 후불·유료 구독 로그인 미지원). 유료 구독 로그인(Claude·ChatGPT)은 텍스트 문서 설계만 지원하며 ChatGPT Codex 구독은 첨부 파일의 텍스트 추출 내용만 사용합니다.
+                </p>
+
+                <!-- IB 수업 및 학교 교육과정 운영상 실질적 도움 6가지 -->
+                <h3 class="ci-subhead">🌿 이 파일들이 IB 수업과 학교 교육과정 운영에 주는 6가지 실질적 도움</h3>
+                <p class="ci-sublead">
+                    단순히 AI에게 글 한 편을 받아 복사해 넣는 방식과 달리, <strong>국가교육과정 준수·IB 개념기반 탐구 정렬·학교 학업성적관리 규정 보호·교실 직투입 인쇄</strong>까지 교사의 실제 운영 고민을 한 번에 해결합니다.
+                </p>
+
+                <div class="grid-cards">
+                    <div class="glass-card">
+                        <div class="card-icon icon-purple">🧭</div>
+                        <h3>1. 국가교육과정 × IB MYP 3단계 완벽 정렬</h3>
+                        <p>한국 학교의 법정 성취기준을 따로 두고 IB 단원을 별개로 고민할 필요가 없습니다. 2022·2015 개정 성취기준 원문을 출발점으로 주요 개념·관련 개념·세계적 맥락·탐구 진술문(SOI)·사실/개념/논쟁 질문·ATL/ATT/IB 학습자상까지 <strong>탐구–실행–성찰 3단계</strong>로 촘촘히 연결해 교육과정 문해력과 수업 전문성을 동시에 끌어올립니다.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon icon-cyan">📑</div>
+                        <h3>2. 추가 요금 0원으로 단원 계획서 2종 동시 완성</h3>
+                        <p>단원 설계서를 한 번 생성하면 교과협의회·학교 내부 공유에 알맞은 <strong>1형(요약형)</strong>과 한·영 정식 용어를 병기한 <strong>2형(탐구·실행·성찰 단계형)</strong> 단원 계획서가 추가 AI 호출 없이 동시에 완성됩니다(일부 설계에서는 차시 흐름 단계가 추가될 수 있음). 교과협의회, 수업 공개, 동료 장학 문서 준비 시간이 획기적으로 줄어듭니다.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon icon-blue">🛡️</div>
+                        <h3>3. 학교 평가계획 원문 잠금 &amp; 심의 안전장치</h3>
+                        <p>이미 학업성적관리위원회 심의를 마친 학교 평가계획을 첨부하면 <strong>준수 모드</strong>에서 반영 비율·만점·기본점수·평가 요소·채점 단계 원문을 잠금 보존하고 AI는 수업 관찰 지표와 탐구 활동만 보강합니다. 반대로 평가계획을 새로 바꾸는 <strong>새 설계 모드</strong>에서는 심의용 제안서·변경 대조표를 따로 만들고 학생 유인물에 심의 전 초안 표지를 붙여 행정 실수를 원천 예방합니다.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon icon-green">🧼</div>
+                        <h3>4. 학생 공개 문서 전문용어 격리 &amp; 개인정보 차단</h3>
+                        <p>교사용 설계 문서에는 MYP 정식 용어와 평가 기준을 충실히 담되, 학생에게 나눠 주는 문서(최대 8종)는 전용 폴더로 분리하고 <strong>MYP·기준 A~D 같은 교사용 전문용어를 자동 제거</strong>합니다. 또한 내보내기 직전 문서·표 파일에서 학번·반 결합 이름 패턴과 파일명 내 학생 정보 누출을 자동 검사해 교실 배부 부담을 덜어 줍니다(단독 실명·PDF/그림 파일은 교사 최종 확인 필요).</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon icon-cyan">⏱️</div>
+                        <h3>5. 중 45분·고 50분 직투입 패키지 &amp; 교과 특화</h3>
+                        <p>학교급에 맞춰 중학교 45분·고등학교 50분 지도안(약안·공개수업 세안), 바로 인쇄하는 학생 활동지, 쪽나눔된 형성·자기·동료 평가지와 성찰지가 한 세트로 나옵니다. 과학 실험·예술 과정일지·체육 운동기록·역사 사료분석·정보 가상자료 같은 <strong>교과 맞춤 양식</strong>과 <strong>수학 코드 정밀 도형·정답 독립 검산</strong>까지 지원해 교과별 현장 적용성이 높습니다.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon icon-purple">💰</div>
+                        <h3>6. 50% 배치 절약 · 수정본 보호 · 투명한 사용량</h3>
+                        <p>이미 등록한 평가업무도우미 AI 5모드 설정을 그대로 이어받아 <strong>지도안·활동지 50% 배치 할인</strong>(OpenAI·Google 선불)이나 <strong>유료 구독 계정(추가 API 요금 0원)</strong>으로 부담 없이 설계할 수 있습니다. 5가지 형식으로 내보낸 뒤 교사가 다듬은 파일은 자동 백업되고, 상단 <strong>[자세히] → [이 도우미 이번 달 사용량]</strong>에서 이 기능만의 비용(타 기능 미포함 · 구독 로그인 ₩0)을 투명하게 관리합니다.</p>
+                    </div>
+                </div>
+
+                <!-- 3단계 사용 흐름 -->
+                <h3 class="ci-subhead">⚡ 3단계로 끝내는 개념기반 탐구 수업·평가 설계 흐름</h3>
+                <div class="install-steps" style="margin-bottom: 2.25rem;">
+                    <div class="install-step">
+                        <span class="step-badge">Step 1</span>
+                        <h4>대상 과목 · 평가계획 고르기</h4>
+                        <p>기본 내장된 중·고 2022/2015 개정 교육과정 팩에서 학년·과목·단원·차시 수를 고릅니다. 학교 평가계획이 바뀌었거나 고등학교 선택과목이라면 <strong>[평가계획 파일 반영…]</strong>으로 PDF·한글·워드·엑셀·텍스트(7종) 파일을 첨부해 추가 요금 없이 즉시 반영합니다.</p>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-badge">Step 2</span>
+                        <h4>문서 묶음 · 형식 선택 및 실행</h4>
+                        <p>만들 묶음(단원 설계서, 단원 계획서 1·2형, 수업 자료, 평가 설계, 그림·음성)과 파일 형식(한글·워드·PDF·웹·엑셀)을 고른 뒤 <strong>[만들기]</strong> 또는 <strong>[배치로 만들기(50% 절약)]</strong>를 누릅니다.</p>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-badge">Step 3</span>
+                        <h4>단계별 확인 · 부분 재생성 · 일괄 내보내기</h4>
+                        <p>생성된 단계별 결과를 미리 보고 마음에 안 드는 항목만 <strong>[이 행 다시 만들기]</strong>로 보완한 뒤 <strong>[모두 내보내기]</strong>를 누르면 교사용·학생용·자료 폴더와 <span class="mono">00_먼저 읽어 주세요.html</span>이 한 번에 완성됩니다.</p>
+                    </div>
+                </div>
+
+                <!-- 학기 전체 업무 연결 순환 -->
+                <div class="install-ledger" style="margin-bottom: 1.5rem; padding: 1.5rem 1.75rem;">
+                    <div class="install-kicker">올인원 × 엑셀 DRM AI 학기 전체 업무 완결 흐름</div>
+                    <p style="color: var(--text-secondary); font-size: 0.94rem; word-break: keep-all;">
+                        세 기능이 각자 따로 노는 것이 아니라, <strong>수업 설계 → 과제 채점·문항 출제 → 학생부 세특 작성·점검</strong>까지 학기 전체가 하나의 AI 설정으로 자연스럽게 이어집니다.
+                    </p>
+                    <div class="ci-workflow-cycle">
+                        <div class="ci-cycle-card step-1">
+                            <span class="step-badge">1단계 · 수업 전 설계</span>
+                            <h4>개념기반 탐구 수업·평가 설계 도우미</h4>
+                            <p>단원 계획서(1·2형), 차시별 지도안, 학생 활동지, 수행평가 과제 안내문, 채점기준표, 형성·성찰지 일괄 생성</p>
+                        </div>
+                        <div class="ci-cycle-card step-2">
+                            <span class="step-badge">2단계 · 수업 중 평가</span>
+                            <h4>평가업무도우미 (채점 · 출제)</h4>
+                            <p>동일한 AI 키·구독 설정으로 학생 과제 초벌 채점, 서·논술형 피드백, 평가문항·그림 자동 생성 및 결과 엑셀화</p>
+                        </div>
+                        <div class="ci-cycle-card step-3">
+                            <span class="step-badge">3단계 · 학기말 기록</span>
+                            <h4>엑셀 DRM AI + 올인원 학생부 점검</h4>
+                            <p>수행평가 결과·관찰 기록을 엑셀 행 단위 병렬 처리로 과세특 초안화하고, 금지어·바이트·개인정보까지 원클릭 검수</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 저작권·IBO 비제휴·활용 안내 -->
+                <div class="ci-notice-box">
+                    <strong>독립 개발 · 저작권 및 안전한 활용 안내:</strong>
+                    본 기능은 교육부 고시 국가교육과정(저작권법 제7조 제2호 공공저작물)과 보편적 개념기반 탐구 원리에 기반하여 독립 개발된 교육 설계 도구이며, <strong>International Baccalaureate Organization(IBO)과 제휴하거나 승인·인증을 받지 않았습니다</strong>(IBO 간행물 원문 및 평가 기준 상세 서술문 미수록 · <em>International Baccalaureate</em> 및 <em>MYP</em>는 IBO의 등록상표입니다). AI가 생성한 모든 초안은 수업 및 평가 적용 전 담당 교사가 최종 검토·수정하여 활용하시고, 학생 이름·학번 등 개인정보는 입력창이나 첨부 파일에 포함하지 마시기 바랍니다.
+                </div>
+            </section>
+
+            <!-- 6. 이용 동기를 최대한 이끌어 낼 수 있는 기타 내용 보완 -->
             <section id="motivation">
                 <div class="section-header">
-                    <h2>5. 엑셀과 올인원 도우미 도입으로 바뀌는 교사의 하루</h2>
-                    <p>더 이상 마우스 휠을 굴리며 수백 페이지 눈치 검사하는 시대는 끝났습니다.</p>
+                    <h2>6. 엑셀과 올인원 도우미 도입으로 바뀌는 교사의 하루</h2>
+                    <p>수업·평가 설계부터 문항 출제, 수백 페이지 학생부 점검까지 교사의 하루가 달라집니다.</p>
                 </div>
 
                 <div class="stats-container">
@@ -2403,10 +3164,15 @@
                         <div class="stat-label">수작업 문항 출제 및 검토</div>
                         <div class="stat-desc">내용 영역 검토, 5지선다 글자 수 정렬 등</div>
                     </div>
-                    <div class="stat-item" style="border-left: 1px solid var(--panel-border); border-right: 1px solid var(--panel-border);">
+                    <div class="stat-item">
                         <div class="stat-number">120 Sec</div>
                         <div class="stat-label">DRM AI 병렬 처리 적용</div>
                         <div class="stat-desc">30문항이 일관된 기준으로 자동 완성</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1회 설계</div>
+                        <div class="stat-label">개념기반 수업·평가 세트 완성</div>
+                        <div class="stat-desc">단원 계획서·지도안·활동지·평가표 일괄 출력</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-number">0 건</div>
@@ -2420,16 +3186,16 @@
                     <p style="margin-top: 1rem; text-align: center; color: var(--text-secondary); line-height: 1.8;">
                         "엑셀은 컴퓨터 전공자나 행정실 선생님만 잘하면 되는 것 아닌가요?" 아닙니다.<br>
                         <strong>AI의 시대, 엑셀은 인공지능이라는 비서에게 내리는 가장 강력한 '업무 지시서'입니다.</strong><br>
-                        DRM AI와 올인원 도우미는 어려운 코딩 기술 없이도, 간단한 데이터 정리법 하나만으로 
-                        남들보다 10배 빠르게 퇴근하고 수업에 몰입할 수 있는 강력한 무기를 쥐여 드립니다. 지금 즉시 경험해 보십시오.
+                        여기에 올인원 교사 도우미의 <strong>개념기반 탐구 수업·평가 설계</strong>, <strong>평가업무도우미</strong>, <strong>학생부 자동 점검</strong>이 더해져
+                        수업 준비부터 평가, 학기말 기록까지 어려운 코딩 없이도 남들보다 빠르게 마치고 본업에 몰입할 수 있는 강력한 무기를 쥐여 드립니다. 지금 즉시 경험해 보십시오.
                     </p>
                 </div>
             </section>
 
-            <!-- 6. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터 -->
+            <!-- 7. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터 -->
             <section id="install-guide" class="install-guide">
                 <div class="section-header">
-                    <h2>6. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터</h2>
+                    <h2>7. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터</h2>
                     <p>처음 설치와 업데이트 모두 <strong>더블클릭 한 번</strong>으로 끝나는 자동 설치 설명서와, 설치 전후 언제든 <strong>브라우저에서 바로 열리는 실습 시뮬레이터</strong>로 핵심 기능을 약 40분 만에 익히는 길을 함께 안내합니다.</p>
                 </div>
 
@@ -2488,10 +3254,10 @@
                 </div>
             </section>
 
-            <!-- 7. 안내 영상 -->
+            <!-- 8. 안내 영상 -->
             <section id="video-guide" class="install-guide">
                 <div class="section-header">
-                    <h2>7. 안내 영상 및 전자책</h2>
+                    <h2>8. 안내 영상 및 전자책</h2>
                     <p>DRM AI와 올인원 도우미의 주요 활용 방법과 설정 가이드를 영상으로 쉽게 확인해 보세요.</p>
                 </div>
 
@@ -2590,7 +3356,7 @@
 
             <!-- 푸터 -->
             <footer>
-                <p>본 자료는 DRM AI v10.7 및 All-in-One Assistant v8.7 지침서 기준을 바탕으로 제작되었습니다.</p>
+                <p>본 자료는 DRM AI v11.0 및 All-in-One Assistant v9.7 기준을 바탕으로 제작되었습니다.</p>
                 <p style="margin-top: 0.5rem;">저작권 © 2026 하늘을 보자. All rights reserved. | <a href="#hero-section">맨 위로 이동</a></p>
             </footer>
         </main>
@@ -2888,9 +3654,11 @@
             let current = '';
 
             sections.forEach(section => {
+                const id = section.getAttribute('id');
+                if (!id) { return; }
                 const sectionTop = section.offsetTop;
                 if (pageYOffset >= sectionTop - 120) {
-                    current = section.getAttribute('id');
+                    current = id;
                 }
             });
 
@@ -2901,6 +3669,39 @@
                 }
             });
         });
+
+        // 5번 개념기반 탐구 수업·평가 설계 도우미 — 생성 파일 묶음별 필터 (독립 스코프)
+        (function () {
+            const section = document.getElementById('concept-inquiry');
+            if (!section) { return; }
+            const buttons = section.querySelectorAll('.ci-filter-btn');
+            const rows = section.querySelectorAll('.ci-file-table tbody tr');
+            const status = section.querySelector('#ci-filter-status');
+            if (!buttons.length || !rows.length) { return; }
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-ci-filter') || 'all';
+                    buttons.forEach(b => {
+                        const isActive = (b === btn);
+                        b.classList.toggle('active', isActive);
+                        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    });
+                    let visibleCount = 0;
+                    rows.forEach(row => {
+                        const match = (cat === 'all' || row.getAttribute('data-ci-cat') === cat);
+                        row.classList.toggle('ci-hidden', !match);
+                        if (match) { visibleCount += 1; }
+                    });
+                    if (status) {
+                        const label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+                        status.textContent = (cat === 'all')
+                            ? ('현재 표시: 전체 ' + visibleCount + '개 항목')
+                            : ('현재 표시: ' + label + ' ' + visibleCount + '개 항목');
+                    }
+                });
+            });
+        })();
     </script>
 
     <!-- ⚙️ 새 창 프롬프트 뷰어 및 클립보드 복사 엔진 -->
@@ -3075,7 +3876,7 @@
 - **[정답 풀이]:** (정답인 이유를 중학생 눈높이에 맞춰 자료와 연관 지어 논리적이고 친절하게 설명)
 - **[오답 풀이]:** (나머지 오답 선택지들이 왜 틀렸는지 각각 명확하게 설명)
     </script>
-<!-- 7번 안내 영상 재생기: 기본 막대를 끄고 영상 '아래 바깥'에 막대를 둔다(영상에 새겨진 자막을 가리지 않게). JS 가 안 돌면 기본 막대가 그대로 남는다 -->
+<!-- 8번 안내 영상 재생기: 기본 막대를 끄고 영상 '아래 바깥'에 막대를 둔다(영상에 새겨진 자막을 가리지 않게). JS 가 안 돌면 기본 막대가 그대로 남는다 -->
 <script>
 (function () {
   var box = document.getElementById('eval-helper-player');
