@@ -4,31 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>엑셀과 올인원 교사 도우미의 강력한 이점</title>
+    <meta name="description" content="엑셀 DRM AI, 올인원 교사 도우미, 교실 협업 보드로 수업 설계부터 평가와 기록까지 잇는 방법을 안내합니다.">
+    <meta property="og:title" content="세 도구가 힘을 합치면 수업이 즐거워집니다">
+    <meta property="og:description" content="엑셀 DRM AI · 올인원 교사 도우미 · 교실 협업 보드">
+    <meta property="og:image" content="https://dhsy3206.github.io/site-img/og.jpg">
+    <script>document.documentElement.classList.add('js');</script>
     <!-- 구글 폰트: Noto Sans KR, Outfit, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         /* ==========================================
-           🎨 글로벌 디자인 시스템 & CSS 변수 (세련된 아날로그 감성)
+           글로벌 디자인 시스템 & CSS 변수 (세련된 아날로그 감성)
            ========================================== */
         :root {
-            --bg-gradient: #fdfbf7;                   /* 따뜻한 페이퍼 웜 화이트 / 미색 */
+            --bg-gradient: #ffffff;                   /* 따뜻한 페이퍼 웜 화이트 / 미색 */
             --panel-bg: #ffffff;                      /* 깨끗한 크림 화이트 */
-            --panel-border: #e6e1d6;                  /* 아날로그 서적 느낌의 부드러운 샌드 브라운 실선 */
-            --text-primary: #2d2a29;                  /* 깊고 정갈한 먹색 / 딥 차콜 */
-            --text-secondary: #6e675f;                /* 차분한 샌드 브라운 */
-            --text-muted: #9c938a;                    /* 부드러운 웜 그레이 */
-            --accent-cyan: #d05a3f;                   /* 따뜻한 테라코타 오렌지 (기존 cyan 대체) */
-            --accent-purple: #8b6c56;                 /* 은은한 레더 코코아 브라운 (기존 purple 대체) */
-            --accent-green: #5c703b;                  /* 단정한 올리브 카키 그린 (기존 green 대체) */
-            --accent-red: #c94a3a;                    /* 부드러운 다홍색 */
+            --panel-border: #d7e4dc;                  /* 아날로그 서적 느낌의 부드러운 샌드 브라운 실선 */
+            --text-primary: #17251d;                  /* 깊고 정갈한 먹색 / 딥 차콜 */
+            --text-secondary: #4a5a52;                /* 차분한 샌드 브라운 */
+            --text-muted: #64746b;                    /* 부드러운 웜 그레이 */
+            --accent-cyan: #c23b30;                   /* 따뜻한 테라코타 오렌지 (기존 cyan 대체) */
+            --accent-purple: #0f6b45;                 /* 은은한 레더 코코아 브라운 (기존 purple 대체) */
+            --accent-green: #17734a;                  /* 단정한 올리브 카키 그린 (기존 green 대체) */
+            --accent-blue: #1d5fa8;
+            --board: #0f3d2e;                         /* 칠판 초록 */
+            --t-green: #2fa56d; --t-red: #e4574c; --t-blue: #3f86d8;  /* 세 도구의 줄 */
+            --sun: #ffc53d;                           /* 다음 행동 */
+            --accent-red: #c23b30;                    /* 부드러운 다홍색 */
             --font-main: 'Noto Sans KR', sans-serif;
-            --font-title: 'Batang', serif;             /* 제목용 바탕체로 아날로그 책자 정서 구현 */
+            --font-title: 'Noto Serif KR', 'Batang', serif;             /* 제목용 바탕체로 아날로그 책자 정서 구현 */
             --font-english: 'Outfit', sans-serif;
-            --font-code: 'JetBrains Mono', monospace;
-            --shadow-neon: 0 4px 20px rgba(139, 108, 86, 0.05);
-            --shadow-neon-purple: 0 4px 20px rgba(92, 112, 59, 0.05);
+            --font-code: 'JetBrains Mono', 'Noto Sans KR', monospace;
+            --shadow-neon: 0 4px 20px rgba(15, 107, 69, 0.05);
+            --shadow-neon-purple: 0 4px 20px rgba(23, 115, 74, 0.05);
             --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -59,239 +68,21 @@
         }
 
         /* ==========================================
-           🧭 사이드바 내비게이션 (아날로그 도서관 인덱스 스타일)
+           사이드바 내비게이션 (아날로그 도서관 인덱스 스타일)
            ========================================== */
-        .sidebar {
-            width: 280px;
-            background: #f7f4eb;
-            border-right: 1px solid var(--panel-border);
-            padding: 2rem 1.5rem;
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            z-index: 100;
-        }
-
-        .sidebar-logo {
-            font-family: var(--font-title);
-            font-weight: 800;
-            font-size: 1.35rem;
-            color: var(--text-primary);
-            margin-bottom: 2.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px double var(--panel-border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .sidebar-menu a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            padding: 0.7rem 1rem;
-            border-radius: 6px;
-            display: block;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: var(--transition-smooth);
-            border-left: 3px solid transparent;
-        }
-
-        .sidebar-menu a:hover {
-            color: var(--text-primary);
-            background: rgba(139, 108, 86, 0.05);
-            border-left-color: var(--accent-purple);
-        }
-
-        .sidebar-menu li.active a {
-            color: var(--text-primary);
-            background: #ffffff;
-            border-left-color: var(--accent-cyan);
-            border-top: 1px solid var(--panel-border);
-            border-bottom: 1px solid var(--panel-border);
-            border-right: 1px solid var(--panel-border);
-            font-weight: 700;
-        }
 
         /* 메인 콘텐츠 영역 */
-        .main-content {
-            margin-left: 280px;
-            flex: 1;
-            padding: 2.5rem 4rem;
-            max-width: 1250px;
-        }
 
         /* ==========================================
-           🌟 히어로 섹션 (단정한 서적 표지 스타일)
+           히어로 섹션 (단정한 서적 표지 스타일)
            ========================================== */
-        .hero {
-            position: relative;
-            border-radius: 12px;
-            background: var(--panel-bg);
-            border: 1px solid var(--panel-border);
-            padding: 3.5rem 3rem;
-            margin-bottom: 3rem;
-            box-shadow: var(--shadow-neon);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2.5rem;
-        }
 
         /* 액자형 내부 이중선 테두리로 클래식 도서 느낌 부여 */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 1px solid var(--panel-border);
-            border-radius: 8px;
-            pointer-events: none;
-        }
-
-        .hero-text {
-            flex: 1.2;
-            z-index: 2;
-        }
-
-        .hero-text h1 {
-            font-family: var(--font-title);
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1.3;
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
-        }
-
-        .hero-text p {
-            color: var(--text-secondary);
-            font-size: 1.08rem;
-            margin-bottom: 2rem;
-            line-height: 1.75;
-        }
-
-        .hero-badges {
-            display: flex;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .badge {
-            background: #f7f4eb;
-            border: 1px solid var(--panel-border);
-            padding: 0.35rem 0.8rem;
-            border-radius: 4px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--accent-purple);
-            text-transform: uppercase;
-        }
-
-        .hero-image {
-            flex: 0.8;
-            max-width: 380px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--panel-border);
-            z-index: 2;
-            transition: transform 0.4s ease;
-        }
-
-        .hero-image:hover {
-            transform: scale(1.02);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
 
         /* 공통 헤더 */
-        .section-header {
-            margin-top: 5rem;
-            margin-bottom: 2.5rem;
-            border-left: 4px solid var(--accent-subtitle, var(--accent-cyan));
-            padding-left: 1.25rem;
-        }
-
-        .section-header h2 {
-            font-family: var(--font-title);
-            font-size: 1.85rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-
-        .section-header p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-        }
-
-        .difference-overview {
-            background: #ffffff;
-            border: 1px solid var(--panel-border);
-            border-left: 4px solid var(--accent-green);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 3.5rem;
-            box-shadow: var(--shadow-neon);
-        }
-
-        .difference-overview h2 {
-            font-family: var(--font-title);
-            font-size: 1.45rem;
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .difference-overview > p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.75;
-            margin-bottom: 1.4rem;
-        }
-
-        .difference-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 0.9rem;
-        }
-
-        .difference-list li {
-            background: #fdfbf7;
-            border: 1px solid var(--panel-border);
-            border-radius: 8px;
-            padding: 1rem;
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            line-height: 1.6;
-        }
-
-        .difference-list strong {
-            display: block;
-            color: var(--text-primary);
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .difference-overview + #excel-value .section-header {
-            margin-top: 0;
-        }
 
         /* ==========================================
-           📦 클래식 서적 인쇄 카드 & 그리드
+           클래식 서적 인쇄 카드 & 그리드
            ========================================== */
         .grid-cards {
             display: grid;
@@ -309,12 +100,6 @@
             position: relative;
         }
 
-        .glass-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 8px 24px rgba(139, 108, 86, 0.08);
-        }
-
         .card-icon {
             width: 44px;
             height: 44px;
@@ -326,13 +111,13 @@
             font-size: 1.35rem;
         }
 
-        .icon-blue { background: #f0f4f8; color: #1e3a8a; border: 1px solid #d0dbe5; }
-        .icon-cyan { background: #fdf2f0; color: var(--accent-cyan); border: 1px solid #f5deda; }
-        .icon-purple { background: #f7f4eb; color: var(--accent-purple); border: 1px solid var(--panel-border); }
-        .icon-green { background: #f4f6f0; color: var(--accent-green); border: 1px solid #e1e6d9; }
+        .icon-blue { background: #f0f4f8; color: #1d5fa8; border: 1px solid #d0dbe5; }
+        .icon-cyan { background: #fdefed; color: var(--accent-cyan); border: 1px solid #f5deda; }
+        .icon-purple { background: #edf5f0; color: var(--accent-purple); border: 1px solid var(--panel-border); }
+        .icon-green { background: #edf7f1; color: var(--accent-green); border: 1px solid #cbe4d6; }
 
         .glass-card h3 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.2rem;
             font-weight: 700;
             margin-bottom: 0.75rem;
@@ -348,7 +133,7 @@
         .mono {
             font-family: var(--font-code);
             font-size: 0.92em;
-            background: #f7f4eb;
+            background: #edf5f0;
             border: 1px solid var(--panel-border);
             border-radius: 4px;
             padding: 0.08rem 0.35rem;
@@ -357,7 +142,7 @@
         }
 
         /* ==========================================
-           📊 엑셀 데이터 규칙 비교 테이블/뷰 (정갈한 도표 스타일)
+           엑셀 데이터 규칙 비교 테이블/뷰 (정갈한 도표 스타일)
            ========================================== */
         .comparison-container {
             display: flex;
@@ -374,10 +159,10 @@
         }
 
         .comparison-title {
-            background: #fdfbf7;
+            background: #f6faf7;
             padding: 1rem 1.5rem;
             border-bottom: 1px solid var(--panel-border);
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-weight: 700;
             display: flex;
             justify-content: space-between;
@@ -385,7 +170,7 @@
         }
 
         .comparison-title .rule-badge {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--accent-purple);
             border: 1px solid var(--panel-border);
             padding: 0.2rem 0.6rem;
@@ -414,13 +199,13 @@
         }
 
         .comp-pane.bad {
-            background: #fdf8f7;
+            background: #fff8f7;
             border: 1px solid #f5deda;
         }
 
         .comp-pane.good {
-            background: #f9faf7;
-            border: 1px solid #e1e6d9;
+            background: #f3faf6;
+            border: 1px solid #cbe4d6;
         }
 
         .pane-tag {
@@ -434,7 +219,7 @@
         }
 
         .comp-pane.bad .pane-tag { background: #fbeee8; color: var(--accent-red); }
-        .comp-pane.good .pane-tag { background: #eff2eb; color: var(--accent-green); }
+        .comp-pane.good .pane-tag { background: #e2f3e9; color: var(--accent-green); }
 
         .pane-desc {
             font-size: 0.95rem;
@@ -463,14 +248,14 @@
         }
 
         .fake-excel th {
-            background: #f7f4eb;
+            background: #edf5f0;
             font-weight: 700;
             color: var(--text-secondary);
         }
 
         .fake-excel td.merged {
             text-align: center;
-            background: #fdf2f0;
+            background: #fdefed;
             color: var(--accent-red);
         }
 
@@ -480,13 +265,13 @@
         }
 
         .fake-excel td.highlight-good {
-            background: #f4f6f0;
+            background: #edf7f1;
             font-weight: 700;
         }
 
         /* 규칙 1: 날짜별 '블록' 구분선 · 이어짐 표시 · 예시 아래 설명 */
         .fake-excel tr.block-start td {
-            border-top: 2px solid #9fae88;
+            border-top: 2px solid #6fb592;
         }
 
         .fake-excel th.more,
@@ -529,7 +314,7 @@
         }
 
         /* ==========================================
-           🖥️ 인터랙티브 병렬처리 시뮬레이터 (칠판 & 원고지 컨셉)
+           인터랙티브 병렬처리 시뮬레이터 (칠판 & 원고지 컨셉)
            ========================================== */
         .simulator {
             background: var(--panel-bg);
@@ -541,7 +326,7 @@
         }
 
         .sim-title {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.25rem;
             font-weight: 700;
             margin-bottom: 1.5rem;
@@ -586,13 +371,13 @@
         }
 
         .sim-excel th {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--text-secondary);
             font-weight: 700;
         }
 
         .sim-excel tr.active-row {
-            background: rgba(139, 108, 86, 0.06) !important;
+            background: rgba(15, 107, 69, 0.06) !important;
             border: 1px solid var(--accent-purple);
         }
 
@@ -613,7 +398,7 @@
 
         /* 칠판/종이 느낌의 박스로 아날로그 연출 */
         .prompt-box {
-            background: #fbfaf7;
+            background: #f6faf7;
             border: 1px solid var(--panel-border);
             border-radius: 6px;
             padding: 1rem;
@@ -631,7 +416,7 @@
             color: white;
             padding: 0.85rem 1.5rem;
             border-radius: 6px;
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
@@ -643,7 +428,7 @@
         }
 
         .btn-neon:hover {
-            background: #735743;
+            background: #0f3d2e;
             transform: translateY(-1px);
         }
 
@@ -656,7 +441,7 @@
         /* 퀴즈 아웃풋 영역 (아날로그 크래프트지 양식 적용) */
         .quiz-output {
             margin-top: 1.5rem;
-            background: #fdfcf9;
+            background: #f6faf7;
             border: 1px dashed var(--accent-purple);
             border-radius: 8px;
             padding: 1.25rem;
@@ -664,7 +449,7 @@
         }
 
         .quiz-output-title {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-weight: 700;
             color: var(--accent-purple);
             margin-bottom: 0.75rem;
@@ -682,7 +467,7 @@
         }
 
         /* ==========================================
-           ⏱️ 학생부 점검 타임라인 & 탭
+           학생부 점검 타임라인 & 탭
            ========================================== */
         .tab-nav {
             display: flex;
@@ -698,7 +483,7 @@
             color: var(--text-secondary);
             padding: 0.7rem 1.4rem;
             border-radius: 4px;
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-weight: 700;
             cursor: pointer;
             transition: var(--transition-smooth);
@@ -706,12 +491,12 @@
 
         .tab-btn:hover {
             color: var(--text-primary);
-            background: #f7f4eb;
+            background: #edf5f0;
             border-color: var(--accent-purple);
         }
 
         .tab-btn.active {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--text-primary);
             border-color: var(--accent-cyan);
             border-bottom-width: 3px;
@@ -752,17 +537,12 @@
             justify-content: space-between;
         }
 
-        .step-card:hover {
-            border-color: var(--accent-cyan);
-            transform: translateY(-2px);
-        }
-
         .step-top {
             margin-bottom: 1rem;
         }
 
         .step-badge {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--accent-purple);
             border: 1px solid var(--panel-border);
             font-family: var(--font-english);
@@ -775,7 +555,7 @@
         }
 
         .step-card h4 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
@@ -796,8 +576,8 @@
             font-family: var(--font-main);
             font-size: 0.75rem;
             color: var(--accent-green);
-            background: #f4f6f0;
-            border: 1px solid #e1e6d9;
+            background: #edf7f1;
+            border: 1px solid #cbe4d6;
             padding: 0.2rem 0.5rem;
             border-radius: 4px;
             display: inline-block;
@@ -805,78 +585,17 @@
         }
 
         /* ==========================================
-           🚀 이용 동기 자극용 비주얼 (도서 통계 양식)
+           이용 동기 자극용 비주얼 (도서 통계 양식)
            ========================================== */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1.5rem;
-            background: #f7f4eb;
-            border: 1px solid var(--panel-border);
-            border-radius: 12px;
-            padding: 2.25rem 1.75rem;
-            margin-bottom: 4rem;
-            text-align: center;
-        }
-
-        .stat-item {
-            min-width: 0;
-            padding: 0.25rem 0.75rem;
-            position: relative;
-        }
-
-        .stat-item + .stat-item {
-            border-left: 1px solid var(--panel-border);
-        }
 
         @media (max-width: 992px) {
-            .stats-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .stat-item + .stat-item {
-                border-left: none;
-            }
-            .stat-item {
-                background: #ffffff;
-                border: 1px solid var(--panel-border);
-                border-radius: 8px;
-                padding: 1.25rem 1rem;
-            }
         }
 
         @media (max-width: 576px) {
-            .stats-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .stat-number {
-            font-family: var(--font-english);
-            font-size: 2.55rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 0.55rem;
-            color: var(--accent-cyan);
-            white-space: nowrap;
-        }
-
-        .stat-label {
-            font-family: var(--font-title);
-            font-weight: 700;
-            font-size: 1.02rem;
-            margin-bottom: 0.3rem;
-            color: var(--text-primary);
-            word-break: keep-all;
-        }
-
-        .stat-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            word-break: keep-all;
         }
 
         /* ==========================================
-           🧾 설치 및 업데이트 가이드 (종이 안내장 스타일)
+           설치 및 업데이트 가이드 (종이 안내장 스타일)
            ========================================== */
         .install-guide {
             margin-top: 5rem;
@@ -891,23 +610,11 @@
             position: relative;
         }
 
-        .install-ledger::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 1px dashed var(--panel-border);
-            border-radius: 8px;
-            pointer-events: none;
-        }
-
         .install-kicker {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            background: #f7f4eb;
+            background: #edf5f0;
             border: 1px solid var(--panel-border);
             border-radius: 4px;
             color: var(--accent-purple);
@@ -925,8 +632,8 @@
         }
 
         .install-alert {
-            background: #f9faf7;
-            border: 1px solid #e1e6d9;
+            background: #f3faf6;
+            border: 1px solid #cbe4d6;
             border-left: 4px solid var(--accent-green);
             border-radius: 8px;
             padding: 1rem 1.1rem;
@@ -948,7 +655,7 @@
         .install-doc-menu a {
             display: block;
             min-height: 100%;
-            background: #fffdf8;
+            background: #ffffff;
             border: 1px solid var(--panel-border);
             border-radius: 8px;
             padding: 0.85rem 0.9rem;
@@ -965,7 +672,7 @@
 
         .install-doc-menu strong {
             display: block;
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 0.95rem;
             margin-bottom: 0.25rem;
         }
@@ -985,14 +692,14 @@
         }
 
         .route-card {
-            background: #fdfbf7;
+            background: #f6faf7;
             border: 1px solid var(--panel-border);
             border-radius: 10px;
             padding: 1.25rem;
         }
 
         .route-card h3 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.12rem;
             margin-bottom: 0.5rem;
             color: var(--text-primary);
@@ -1023,7 +730,7 @@
         }
 
         .install-step h4 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1rem;
             color: var(--text-primary);
             margin-bottom: 0.4rem;
@@ -1043,14 +750,14 @@
 
         .install-copy-note {
             margin-top: 1.5rem;
-            background: #fbfaf7;
+            background: #f6faf7;
             border: 1px solid var(--panel-border);
             border-radius: 10px;
             padding: 1.2rem;
         }
 
         .install-copy-note h3 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.1rem;
             margin-bottom: 0.75rem;
         }
@@ -1107,7 +814,7 @@
             outline-offset: 3px;
         }
 
-        /* 7번 큰 단추 2개(설치 설명서·시뮬레이터): 좁은 화면에서는 폭을 채우고 여백을 줄인다 */
+        /* 6번·8번 큰 단추(첫 걸음·설치 설명서·시뮬레이터): 좁은 화면에서는 폭을 채우고 여백을 줄인다 */
         .install-guide .install-actions a.install-cta-btn {
             padding: 1rem 2.5rem;
             font-size: 1.1rem;
@@ -1136,7 +843,7 @@
             }
         }
 
-        /* 7번: 설치 후 첫 40분 실습 시뮬레이터 바로가기 */
+        /* 8번: 설치 후 첫 40분 실습 시뮬레이터 바로가기 */
         .sim-launch {
             margin-top: 2.5rem;
             padding-top: 2rem;
@@ -1146,7 +853,7 @@
         }
 
         .sim-launch h3 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.25rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -1166,7 +873,7 @@
         }
 
         .sim-launch-steps li {
-            background: #fdfbf7;
+            background: #f6faf7;
             border: 1px solid var(--panel-border);
             border-left: 4px solid var(--accent-cyan);
             border-radius: 6px;
@@ -1181,11 +888,11 @@
         }
 
         .sim-launch-btn {
-            background: #b84a31;         /* 테라코타 진한 톤: 흰 글자 대비 5.17:1 (AA) */
+            background: #a93127;         /* 테라코타 진한 톤: 흰 글자 대비 5.17:1 (AA) */
         }
 
         .sim-launch-btn:hover {
-            background: #a8432c;
+            background: #96291f;
         }
 
         .sim-launch-ext {
@@ -1214,11 +921,11 @@
             }
         }
 
-        /* 8번: 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (이 페이지 안에서 바로 재생) */
+        /* 9번: 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (이 페이지 안에서 바로 재생) */
         .guide-video {
             margin-top: 0.5rem;
-            background: #fffdf8;
-            border: 1px solid #ecdcce;
+            background: #ffffff;
+            border: 1px solid #d7e4dc;
             border-left: 4px solid var(--accent-cyan);
             border-radius: 10px;
             padding: 1.5rem;
@@ -1227,7 +934,7 @@
         }
 
         .guide-video h3 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.3rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -1273,7 +980,7 @@
         }
 
         .gv-player video:focus-visible {
-            outline: 3px solid #e8826a;
+            outline: 3px solid #e4574c;
             outline-offset: -3px;
         }
 
@@ -1290,7 +997,7 @@
             padding: 0;
             border: 0;
             border-radius: 50%;
-            background: rgba(45, 42, 41, 0.85);
+            background: rgba(15, 45, 34, 0.85);
             color: #ffffff;
             cursor: pointer;
         }
@@ -1313,7 +1020,7 @@
             transform: translate(-50%, -50%);
             padding: 0.4rem 1rem;
             border-radius: 999px;
-            background: rgba(45, 42, 41, 0.88);
+            background: rgba(15, 45, 34, 0.88);
             color: #ffffff;
             font-size: 0.9rem;
             pointer-events: none;
@@ -1324,14 +1031,14 @@
         }
 
         .gv-bigplay:hover {
-            background: rgba(184, 74, 49, 0.95);
+            background: rgba(169, 49, 39, 0.95);
         }
 
         .gv-bigplay:focus-visible,
         .gv-btn:focus-visible,
         .gv-seek:focus-visible,
         .gv-rate:focus-visible {
-            outline: 2px solid #e8826a;
+            outline: 2px solid #e4574c;
             outline-offset: 2px;
         }
 
@@ -1340,7 +1047,7 @@
             align-items: center;
             gap: 0.4rem;
             padding: 0.35rem 0.7rem;
-            background: #2d2a29;
+            background: #17251d;
             color: #ffffff;
             font-family: var(--font-main);
         }
@@ -1386,7 +1093,7 @@
         .gv-time {
             flex: none;
             font-size: 0.82rem;
-            color: #f1ebe4;
+            color: #e6f0ea;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
         }
@@ -1406,7 +1113,7 @@
         .gv-seek::-webkit-slider-runnable-track {
             height: 5px;
             border-radius: 3px;
-            background: linear-gradient(to right, #e8826a var(--p, 0%), #8a847d var(--p, 0%));
+            background: linear-gradient(to right, #e4574c var(--p, 0%), #5b6b62 var(--p, 0%));
         }
 
         .gv-seek::-webkit-slider-thumb {
@@ -1422,13 +1129,13 @@
         .gv-seek::-moz-range-track {
             height: 5px;
             border-radius: 3px;
-            background: #8a847d;
+            background: #5b6b62;
         }
 
         .gv-seek::-moz-range-progress {
             height: 5px;
             border-radius: 3px;
-            background: #e8826a;
+            background: #e4574c;
         }
 
         .gv-seek::-moz-range-thumb {
@@ -1442,9 +1149,9 @@
         .gv-rate {
             flex: none;
             padding: 0.2rem 0.3rem;
-            border: 1px solid #8a847d;
+            border: 1px solid #5b6b62;
             border-radius: 4px;
-            background: #3d3936;
+            background: #22352c;
             color: #ffffff;
             font-size: 0.8rem;
         }
@@ -1549,41 +1256,6 @@
         }
 
         /* 맺음말 및 행동촉구 */
-        .cta-section {
-            text-align: center;
-            padding: 4.5rem 2rem;
-            background: #ffffff;
-            border: 1px solid var(--panel-border);
-            border-radius: 12px;
-            margin-top: 5rem;
-            position: relative;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            right: 8px;
-            bottom: 8px;
-            border: 1px dashed var(--panel-border);
-            border-radius: 8px;
-            pointer-events: none;
-        }
-
-        .cta-section h3 {
-            font-family: var(--font-title);
-            font-size: 1.65rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        .cta-section p {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
 
         /* 푸터 */
         footer {
@@ -1626,7 +1298,7 @@
         }
 
         .ci-spec-item {
-            background: #fdfbf7;
+            background: #f6faf7;
             border: 1px solid var(--panel-border);
             border-top: 3px solid var(--accent-purple);
             border-radius: 8px;
@@ -1643,7 +1315,7 @@
         }
 
         .ci-spec-val {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.02rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -1665,7 +1337,7 @@
         }
 
         .ci-folder-card {
-            background: #fffdf8;
+            background: #ffffff;
             border: 1px solid var(--panel-border);
             border-left: 4px solid var(--accent-green);
             border-radius: 8px;
@@ -1675,7 +1347,7 @@
 
         .ci-folder-card.student-zone {
             border-left-color: var(--accent-cyan);
-            background: #fdf9f7;
+            background: #fff8f7;
         }
 
         .ci-folder-path {
@@ -1684,7 +1356,7 @@
             font-size: 0.82rem;
             font-weight: 700;
             color: var(--text-primary);
-            background: #f7f4eb;
+            background: #edf5f0;
             border: 1px solid var(--panel-border);
             border-radius: 4px;
             padding: 0.12rem 0.45rem;
@@ -1698,7 +1370,7 @@
         }
 
         .ci-subhead {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.32rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -1736,12 +1408,12 @@
 
         .ci-filter-btn:hover {
             color: var(--text-primary);
-            background: #f7f4eb;
+            background: #edf5f0;
             border-color: var(--accent-purple);
         }
 
         .ci-filter-btn.active {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--text-primary);
             border-color: var(--accent-cyan);
             border-bottom-width: 3px;
@@ -1799,8 +1471,8 @@
         }
 
         .ci-file-table thead th {
-            background: #f7f4eb;
-            font-family: var(--font-title);
+            background: #edf5f0;
+            font-family: var(--font-main);
             font-weight: 800;
             color: var(--text-primary);
             border-bottom: 2px solid var(--panel-border);
@@ -1808,7 +1480,7 @@
         }
 
         .ci-file-table tbody tr:hover {
-            background: #fdfbf7;
+            background: #f6faf7;
         }
 
         .ci-file-table tbody tr.ci-hidden {
@@ -1833,27 +1505,27 @@
         }
 
         .ci-tag-teacher {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--accent-purple);
             border: 1px solid var(--panel-border);
         }
 
         .ci-tag-student {
-            background: #fdf2f0;
+            background: #fdefed;
             color: var(--accent-cyan);
             border: 1px solid #f5deda;
         }
 
         .ci-tag-school {
             background: #f0f4f8;
-            color: #1e3a5f;
+            color: #1d5fa8;
             border: 1px solid #d0dbe5;
         }
 
         .ci-tag-auto {
-            background: #f4f6f0;
+            background: #edf7f1;
             color: var(--accent-green);
-            border: 1px solid #e1e6d9;
+            border: 1px solid #cbe4d6;
         }
 
         .ci-cond {
@@ -1867,19 +1539,19 @@
         }
 
         .ci-cond-base {
-            background: #f4f6f0;
+            background: #edf7f1;
             color: var(--accent-green);
-            border: 1px solid #d9e2cb;
+            border: 1px solid #cbe4d6;
         }
 
         .ci-cond-free {
-            background: #fdf2f0;
+            background: #fdefed;
             color: var(--accent-cyan);
             border: 1px solid #f2cfc6;
         }
 
         .ci-cond-opt {
-            background: #f7f4eb;
+            background: #edf5f0;
             color: var(--text-secondary);
             border: 1px solid var(--panel-border);
         }
@@ -1887,7 +1559,7 @@
         .ci-table-footnote {
             font-size: 0.84rem;
             color: var(--text-secondary);
-            background: #fdfbf7;
+            background: #f6faf7;
             border: 1px dashed var(--panel-border);
             border-radius: 8px;
             padding: 0.85rem 1.05rem;
@@ -1918,7 +1590,7 @@
         .ci-cycle-card.step-3 { border-top-color: var(--accent-green); }
 
         .ci-cycle-card h4 {
-            font-family: var(--font-title);
+            font-family: var(--font-main);
             font-size: 1.02rem;
             color: var(--text-primary);
             margin: 0.45rem 0 0.4rem;
@@ -1931,7 +1603,7 @@
         }
 
         .ci-notice-box {
-            background: #f7f4eb;
+            background: #edf5f0;
             border: 1px solid var(--panel-border);
             border-left: 4px solid var(--accent-purple);
             border-radius: 8px;
@@ -1970,68 +1642,289 @@
             .wrapper {
                 flex-direction: column;
             }
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                border-right: none;
-                border-bottom: 1px solid var(--panel-border);
-                padding: 1.5rem;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 2rem 1.5rem;
-            }
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 2.5rem 1.5rem;
-            }
-            .hero-badges {
-                justify-content: center;
-            }
         }
+
+        /* ==========================================
+           2026-12-28 디자인: 세 도구가 한 줄로
+           초록 = 엑셀 DRM AI, 빨강 = 올인원 교사 도우미, 파랑 = 교실 협업 보드, 노랑 = 다음 행동
+           ========================================== */
+        html { scroll-padding-top: 1.5rem; }
+        html.js:not(.ready) { scroll-behavior: auto; }
+        body { word-break: keep-all; overflow-wrap: anywhere; }
+        a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
+        :is(.sidebar, .hero, .cta-section) :focus-visible { outline-color: var(--sun); }
+        h1, h2, h3, h4 { text-wrap: balance; }
+
+        /* 메뉴: 읽은 만큼 줄이 이어진다 */
+        .sidebar { position: fixed; inset: 0 auto 0 0; width: 268px; padding: 1.9rem 1.25rem 2rem; background: var(--board); color: #fff; overflow-y: auto; z-index: 100; }
+        .sidebar-logo { display: flex; align-items: center; justify-content: space-between; margin: 0 0 1.6rem .35rem; font-family: var(--font-title); font-weight: 900; font-size: 1.3rem; }
+        .sidebar-logo a { color: #fff; text-decoration: none; }
+        .menu-toggle { display: none; }
+        .sidebar-menu { --p: 1.4rem; position: relative; list-style: none; }
+        .sidebar-menu::before, .sidebar-menu::after { content: ''; position: absolute; left: .75rem; top: 1.4rem; width: 3px; border-radius: 3px; }
+        .sidebar-menu::before { bottom: 1.4rem; background: rgba(255, 255, 255, .16); }
+        .sidebar-menu::after { height: calc(var(--p) - 1.4rem); background: linear-gradient(var(--t-green), var(--t-red) 50%, var(--t-blue)); transition: height .45s cubic-bezier(.2, .7, .2, 1); }
+        .sidebar-menu a { position: relative; z-index: 1; display: block; padding: .62rem .6rem .62rem 2.1rem; color: #cfe2d8; text-decoration: none; font-size: .95rem; font-weight: 500; line-height: 1.55; border-radius: 10px; }
+        .sidebar-menu a::before { content: ''; position: absolute; left: .43rem; top: 1.02rem; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; background: var(--board); border: 2px solid #7fa492; transition: background .3s, border-color .3s, transform .3s; }
+        .sidebar-menu a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+        .sidebar-menu li.active a { color: #fff; font-weight: 700; }
+        .sidebar-menu li.active a::before { background: var(--sun); border-color: var(--sun); transform: scale(1.35); }
+
+        .main-content { flex: 1; min-width: 0; margin-left: 268px; padding: 0 var(--gut) 3rem; --gut: clamp(1.25rem, 4.5vw, 4.5rem); container-type: inline-size; }
+        .main-content > section, .main-content > footer { max-width: 1120px; margin-inline: auto; }
+
+        /* 첫 화면 */
+        .main-content > .hero { position: relative; max-width: none; margin: 0 calc(var(--gut) * -1) 0; --in: calc(var(--gut) + max(0px, (100cqw - 1120px) / 2)); padding: clamp(2.6rem, 6vh, 4.6rem) var(--in) 250px; min-height: min(100vh, 820px); background: var(--board); color: #fff; overflow: hidden; isolation: isolate; }
+        .hero-text { position: relative; z-index: 3; width: min(56%, 640px); }
+        .hero h1 { font-family: var(--font-title); font-weight: 900; font-size: clamp(2.1rem, 5.8cqw, 4rem); line-height: 1.28; letter-spacing: -.045em; text-wrap: initial; }
+        .hero-text p { margin: 1.3rem 0 1.9rem; max-width: 33em; color: #d7e8df; font-size: clamp(1.02rem, 1.25vw, 1.16rem); line-height: 1.8; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+        .cta { display: inline-block; padding: .92rem 1.5rem; border-radius: 10px; border: 2px solid var(--sun); background: var(--sun); color: #17251d; font-weight: 700; font-size: 1.05rem; line-height: 1.4; text-decoration: none; transition: transform .2s, background .2s; }
+        .cta:hover { transform: translateY(-2px); background: #ffd163; }
+        .cta.ghost { background: transparent; border-color: rgba(255, 255, 255, .55); color: #fff; }
+        .cta.ghost:hover { background: rgba(255, 255, 255, .12); }
+        .hero-flow { position: absolute; z-index: 1; left: 0; right: 0; bottom: 22px; height: 190px; }
+        .hero-flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .hero-flow path { fill: none; stroke-width: 9; vector-effect: non-scaling-stroke; }
+        .hero-tools { list-style: none; position: absolute; left: var(--in); top: 0; }
+        .hero-tools li { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; }
+        .hero-tools li:nth-child(1) { top: 34px; } .hero-tools li:nth-child(2) { top: 95px; } .hero-tools li:nth-child(3) { top: 156px; }
+        .hero-tools a { display: block; padding: .42rem 1.05rem; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: .98rem; text-decoration: none; }
+        .hero-tools a:hover { text-decoration: underline; text-underline-offset: .25em; }
+        .hero-cast { position: absolute; z-index: 2; right: max(1.5vw, calc((100% - 1290px) / 2)); bottom: 0; width: min(45%, 560px); aspect-ratio: 56 / 60; pointer-events: none; }
+        .hero-cast::before { content: ''; position: absolute; left: 7%; right: 3%; bottom: 6%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+        .hero-cast img { position: absolute; height: auto; }
+        .hero-cast .haesol { width: 47%; left: 29%; bottom: -21%; z-index: 1; }
+        .hero-cast .gaon { width: 41%; left: 2%; bottom: -9%; z-index: 2; }
+        .hero-cast .narae { width: 43%; right: -3%; bottom: -19%; z-index: 2; }
+        .hero-cast .bori { width: 25%; left: 3%; top: 3%; z-index: 3; }
+
+        /* 절 제목: 숫자 색이 그 절에서 쓰는 도구의 색 */
+        .section-header { margin: 6.5rem 0 2.2rem; }
+        .section-header h2 { font-family: var(--font-title); font-size: clamp(1.6rem, 2.7vw, 2.3rem); font-weight: 900; line-height: 1.4; letter-spacing: -.035em; color: var(--text-primary); }
+        .section-header h2 .no { margin-right: .45em; color: var(--c, var(--accent-green)); }
+        .section-header p { margin-top: .55rem; max-width: 46em; color: var(--text-secondary); font-size: 1.05rem; }
+        .install-guide { margin-top: 0; }
+        #student-check, #concept-inquiry { --c: var(--accent-cyan); }
+        #classboard-start { --c: var(--accent-blue); }
+
+        /* 한 학기의 흐름 */
+        .main-content > .difference-overview { margin-top: 5rem; }
+        .difference-overview h2 { font-family: var(--font-title); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.4; }
+        .difference-overview h3 { margin-top: 4rem; font-size: 1.35rem; font-weight: 700; line-height: 1.5; }
+        .difference-overview > p { margin-top: .7rem; max-width: 46em; color: var(--text-secondary); font-size: 1.05rem; }
+        .relay { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 2.6rem; }
+        .relay li { position: relative; padding: 2.1rem 1.1rem 0 0; }
+        .relay li::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 6px; background: var(--c); transform-origin: left; }
+        .relay li:last-child::before { border-radius: 0 6px 6px 0; }
+        .relay li::after { content: ''; position: absolute; left: 0; top: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 5px solid var(--c); }
+        .relay b { display: block; font-family: var(--font-title); font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
+        .relay em { display: block; margin: .3rem 0 .45rem; color: var(--c); font-style: normal; font-weight: 700; font-size: .93rem; line-height: 1.45; }
+        .relay span { display: block; color: var(--text-secondary); font-size: .96rem; line-height: 1.6; }
+        .difference-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 3rem; margin-top: 1.4rem; }
+        .difference-list li { color: var(--text-secondary); line-height: 1.7; }
+        .difference-list strong { display: block; margin-bottom: .15rem; color: var(--text-primary); font-size: 1.08rem; }
+
+        /* 카드와 단추 */
+        .sim-title { flex-wrap: wrap; gap: .3rem 1rem; }
+        .glass-card, .step-card, .comparison-item, .simulator, .install-ledger { border-radius: 16px; box-shadow: none; }
+        .glass-card:hover, .step-card:hover { transform: none; box-shadow: none; }
+        #excel-value .grid-cards { gap: 2.4rem; }
+        #excel-value .glass-card { padding: 1.4rem 0 0; background: none; border: 0; border-top: 4px solid var(--t-green); border-radius: 0; }
+        .btn-neon { border: 0; border-radius: 10px; background: var(--accent-purple); }
+        .btn-neon:hover { background: var(--board); }
+        .tab-btn { border-radius: 10px; }
+        .install-ledger::before { content: none; }
+        .step-card { min-width: 0; }
+        .process-steps { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)) !important; }
+        .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.6rem; margin-top: 1.5rem; }
+        .checks li { padding-top: .9rem; border-top: 1px solid var(--panel-border); color: var(--text-secondary); font-size: .96rem; line-height: 1.7; }
+        .checks strong { display: block; color: var(--accent-cyan); font-size: 1.05rem; }
+        .fake-excel { font-family: var(--font-main); }
+        code, .prompt-box { font-family: var(--font-code); }
+        #simTable { min-width: 460px; }
+        .sim-excel th, .sim-excel td { padding: .55rem .4rem; }
+        .sim-excel th:last-child, .sim-excel td:last-child { position: sticky; right: 0; border-left: 2px solid var(--panel-border); }
+        .sim-excel td:last-child { background: #fff; white-space: nowrap; }
+        #studentSimTable { min-width: 860px; }
+        .sim-grid:has(#studentSimTable) { grid-template-columns: minmax(0, 1fr); }
+        .sim-grid > * { min-width: 0; }
+
+        /* 6. 교실 협업 보드 */
+        .main-content > #classboard-start { max-width: none; margin: 6.5rem calc(var(--gut) * -1) 0; padding: clamp(3rem, 6vw, 5rem) var(--gut); background: #e8f1fc; }
+        .board-band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; max-width: 1120px; margin: auto; }
+        .board-band .section-header { margin: 0 0 1.4rem; }
+        .board-band ul { list-style: none; margin-bottom: 1.8rem; }
+        .board-band li { padding: .7rem 0; border-top: 1px solid #c3d8f1; color: #33485f; }
+        .board-band li strong { color: var(--text-primary); }
+        .board-band .btn-neon { display: inline-block; padding: 1rem 1.6rem; background: var(--accent-blue); font-size: 1.08rem; line-height: 1.4; }
+        .board-band .btn-neon:hover { background: #164a85; }
+        .board-shots { position: relative; padding: 0 0 2.4rem 0; }
+        .board-shots img { display: block; border-radius: 12px; box-shadow: 0 18px 44px rgba(20, 52, 92, .22); }
+        .board-shots .wide { width: 100%; height: auto; }
+        .board-shots .phone { position: absolute; right: -1.2rem; bottom: 0; width: 23%; height: auto; border: 5px solid #17251d; border-radius: 20px; }
+        .board-shots figcaption { margin-top: .9rem; padding-right: 26%; color: #41566d; font-size: .9rem; }
+
+        /* 7. 시간 비교: 막대 길이는 실제 비율(6시간 : 120초 = 180 : 1) */
+        .race { margin-bottom: 3rem; }
+        .race dl { display: grid; gap: 1.5rem; }
+        .race dt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; color: var(--text-secondary); font-size: 1.05rem; }
+        .race dt b { font-family: var(--font-title); font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 900; line-height: 1.2; letter-spacing: -.04em; color: var(--text-primary); }
+        .race .fast b { color: var(--accent-green); }
+        .race dd { height: 16px; margin-top: .4rem; }
+        .race dd i { display: block; height: 100%; width: 100%; min-width: 1px; border-radius: 8px; background: #c4d2ca; transform-origin: left; }
+        .race .fast dd i { width: .556%; background: var(--t-green); }
+        .race p { margin-top: 1.1rem; color: var(--text-secondary); }
+        .gains { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .gains b { display: block; font-family: var(--font-title); font-size: 1.7rem; font-weight: 900; line-height: 1.35; color: var(--accent-cyan); }
+        .gains span { color: var(--text-secondary); }
+
+        /* 맺음말 */
+        .cta-section { position: relative; margin-top: 2.5rem; padding: 3rem 40% 3rem clamp(1.4rem, 4vw, 3rem); min-height: 330px; border: 0; border-radius: 16px; background: var(--board); color: #fff; text-align: left; overflow: hidden; }
+        .cta-section h3 { font-family: var(--font-title); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; line-height: 1.45; letter-spacing: -.035em; color: #fff; }
+        .cta-section p { margin: .9rem 0 1.6rem; color: #d7e8df; }
+        .cta-section img { position: absolute; right: 5%; bottom: 0; transform: translateY(26%); width: min(31%, 300px); height: auto; }
+        .cta-section::after { content: ''; position: absolute; z-index: 0; right: 4%; bottom: 0; transform: translateY(45%); width: min(34%, 330px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+        .cta-section > * { z-index: 1; }
+
+        /* 움직임: 첫 화면에서 한 번, 흐름과 비교 막대는 보일 때 한 번 */
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-flow path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s .15s cubic-bezier(.5, 0, .2, 1) forwards; }
+            .hero-flow path:nth-child(2) { animation-delay: .3s; } .hero-flow path:nth-child(3) { animation-delay: .45s; }
+            .hero-cast::before { animation: sun .9s .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+            .hero-cast img { animation: rise .75s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+            .hero-cast .haesol { animation-delay: .75s; } .hero-cast .gaon { animation-delay: .9s; } .hero-cast .narae { animation-delay: 1.05s; }
+            .hero-cast .bori { animation: fly 1.7s 1.15s cubic-bezier(.3, .6, .3, 1) backwards, bob 3.2s 2.9s ease-in-out 3; }
+            .js .relay li::before, .js .race dd i { transform: scaleX(0); transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+            .js .relay li::after { transform: scale(0); transition: transform .3s cubic-bezier(.2, 1.5, .4, 1); }
+            .js .relay li:nth-child(2)::before, .js .relay li:nth-child(2)::after { transition-delay: .3s; } .js .relay li:nth-child(3)::before, .js .relay li:nth-child(3)::after { transition-delay: .6s; }
+            .js .relay li:nth-child(4)::before, .js .relay li:nth-child(4)::after { transition-delay: .9s; } .js .relay li:nth-child(5)::before, .js .relay li:nth-child(5)::after { transition-delay: 1.2s; }
+            .js .race dd i { transition-duration: 1.8s; } .js .race .fast dd i { transition-duration: .15s; }
+            .js .relay.seen li::before, .js .race.seen dd i, .js .relay.seen li::after { transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        @keyframes sun { from { transform: scale(0); } }
+        @keyframes rise { from { transform: translateY(45%); opacity: 0; } }
+        @keyframes fly { from { transform: translate(-62vw, 9rem) rotate(-14deg); } 60% { transform: translate(-9vw, -1.4rem) rotate(6deg); } }
+        @keyframes bob { 50% { transform: translateY(-9px); } }
+
+        @media (max-width: 992px) {
+            html { scroll-padding-top: 5rem; }
+            .wrapper { flex-direction: column; }
+            .js .sidebar { position: sticky; }
+            .sidebar { position: static; inset: 0 auto auto 0; width: 100%; padding: .55rem var(--edge); --edge: clamp(1.25rem, 4.5vw, 2.5rem); overflow: visible; }
+            .sidebar-logo { margin: 0; font-size: 1.12rem; }
+            .js .menu-toggle { display: block; padding: .5rem 1rem; border: 1px solid rgba(255, 255, 255, .45); border-radius: 8px; background: none; color: #fff; font: 700 .95rem var(--font-main); cursor: pointer; }
+            .js .sidebar-menu { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 4rem); overflow-y: auto; padding: .4rem var(--edge) 1.2rem; background: var(--board); box-shadow: 0 16px 30px rgba(8, 32, 23, .35); }
+            .js .sidebar.open .sidebar-menu { display: block; }
+            .sidebar-menu::before, .sidebar-menu::after { content: none; }
+            .sidebar-menu a { padding: .75rem .6rem .75rem 1.6rem; font-size: 1.02rem; }
+            .sidebar-menu a::before { left: 0; top: 1.2rem; }
+            .main-content { margin-left: 0; }
+            .relay { grid-template-columns: 1fr; gap: 0; }
+            .relay li { padding: 0 0 1.7rem 2.3rem; }
+            .relay li::before { left: 7px; right: auto; top: 6px; bottom: -6px; width: 6px; height: auto; transform-origin: top; }
+            .relay li:last-child::before { bottom: 0; border-radius: 0 0 6px 6px; }
+            .relay li::after { top: 6px; }
+            .js .relay li::before { transform: none; }
+            .board-band { grid-template-columns: 1fr; }
+            .board-shots .phone { right: 0; }
+        }
+        @media (max-width: 760px) {
+            .main-content > .hero { min-height: 0; padding-bottom: calc(190px + 92vw); }
+            .hero-text { width: auto; }
+            .hero h1 { font-size: clamp(1.6rem, 10.2cqw, 3rem); }
+            .hero-flow { bottom: calc(92vw - 8px); }
+            .hero-flow svg { width: 150%; }
+            .hero-cast { width: 92vw; right: 4vw; bottom: 0; aspect-ratio: 1; }
+            .cta { width: 100%; text-align: center; }
+            .section-header { margin-top: 4.8rem; }
+            .difference-list, .gains, .checks { grid-template-columns: 1fr; }
+            .gains { gap: 1.6rem; }
+            .grid-cards { grid-template-columns: 1fr; }
+            .glass-card, .simulator, .install-ledger { padding: 1.35rem; }
+            .ci-scroll-hint { display: none; }
+            .ci-table-wrap { overflow: visible; border: 0; background: none; }
+            .ci-file-table { min-width: 0; }
+            .ci-file-table, .ci-file-table tbody { display: block; }
+            .ci-file-table thead { display: none; }
+            .ci-file-table tbody tr { display: block; margin-bottom: .8rem; padding: 1rem 1.1rem; border: 1px solid var(--panel-border); border-radius: 12px; background: #fff; }
+            .ci-file-table tbody td { display: block; width: auto; padding: 0 0 .45rem; border: 0; }
+            .ci-file-table tbody td:nth-child(3), .ci-file-table tbody td:nth-child(4) { display: inline-block; margin-right: .8rem; }
+            .ci-file-table tbody td:last-child { padding-bottom: 0; }
+            .cta-section { padding: 2rem 1.4rem 270px; }
+            .cta-section img { right: 24%; transform: translateY(45%); width: 200px; }
+            .cta-section::after { right: 14%; transform: translateY(35%); width: 260px; }
+        }
+        @media print { .sidebar { display: none; } .main-content { margin-left: 0; } .js .relay li::before, .js .relay li::after, .js .race dd i { transform: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
     <div class="wrapper">
-        <!-- 🧭 사이드바 내비게이션 -->
+        <!-- 사이드바 내비게이션 -->
         <aside class="sidebar">
             <div class="sidebar-logo">
-                📖 DRM AI & 올인원
+                <a href="#hero-section">DRM AI &amp; 올인원</a>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">메뉴</button>
             </div>
-            <ul class="sidebar-menu">
-                <li class="active"><a href="#hero-section">💡 머리말</a></li>
+            <ul class="sidebar-menu" id="site-menu">
+                <li class="active"><a href="#hero-section">머리말</a></li>
                 <li><a href="#excel-value">1. AI 시대, 교사와 엑셀</a></li>
                 <li><a href="#excel-basics">2. 필수 데이터 상식</a></li>
                 <li><a href="#parallel-concept">3. 병렬처리 및 시험 출제</a></li>
                 <li><a href="#student-check">4. 학생부 자동화 점검</a></li>
                 <li><a href="#concept-inquiry">5. 개념기반 수업·평가 설계</a></li>
-                <li><a href="#motivation">6. 기대효과 & 이점</a></li>
-                <li><a href="#install-guide">7. 설치·업데이트·40분 실습</a></li>
-                <li><a href="#video-guide">8. 안내 영상 및 전자책</a></li>
+                <li><a href="%EA%B5%90%EC%8B%A4%20%ED%98%91%EC%97%85%20%EB%B3%B4%EB%93%9C%20%EC%B2%AB%20%EA%B1%B8%EC%9D%8C.html" data-section="classboard-start" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">6. 교실 협업 보드 첫 걸음&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a></li>
+                <li><a href="#motivation">7. 기대효과 & 이점</a></li>
+                <li><a href="#install-guide">8. 설치·업데이트·40분 실습</a></li>
+                <li><a href="#video-guide">9. 안내 영상 및 전자책</a></li>
             </ul>
         </aside>
 
-        <!-- 🖥️ 메인 콘텐츠 -->
+        <!-- 메인 콘텐츠 -->
         <main class="main-content">
-            <!-- 🌟 히어로 섹션 -->
+            <!-- 히어로 섹션 -->
             <section id="hero-section" class="hero">
                 <div class="hero-text">
-                    <div class="hero-badges">
-                        <span class="badge">AI-Powered Schoolwork</span>
-                        <span class="badge">VBA & Python Combo</span>
+                    <h1>세 도구가 힘을 합치면<br>수업이 즐거워집니다</h1>
+                    <p>반복 업무는 엑셀 DRM AI가 한 번에 처리하고, 설계와 평가는 올인원 교사 도우미가 돕고, 학생의 생각은 교실 협업 보드에 모입니다.</p>
+                    <div class="hero-actions">
+                        <a class="cta" href="https://dhsy3206.github.io/DRM-AI-Simulator/" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">설치 없이 40분 실습하기&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        <a class="cta ghost" href="%EA%B5%90%EC%8B%A4%20%ED%98%91%EC%97%85%20%EB%B3%B4%EB%93%9C%20%EC%B2%AB%20%EA%B1%B8%EC%9D%8C.html" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">교실 협업 보드 첫 걸음&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
                     </div>
-                    <h1>엑셀과 올인원 교사 도우미로<br>시작하는 교원 업무 혁신</h1>
-                    <p>인공지능(AI) 기술과 강력한 데이터 엔진인 엑셀이 만났습니다. 단순 반복적인 교원 업무에 쏟는 몇 시간을 클릭 몇 번, 단 몇 초의 혁신으로 전환하는 비결을 엑셀 초보자의 눈높이에서 알기 쉽게 제시해 드립니다.</p>
                 </div>
-                <div class="hero-image">
-                    <img src="excel_ai_hero.jpg" alt="엑셀 AI 교사 비서">
+                <div class="hero-flow">
+                    <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+                        <path pathLength="1" stroke="#2fa56d" d="M0 34 H300 C520 34 560 86 760 86 C930 86 1040 60 1200 -30"/>
+                        <path pathLength="1" stroke="#e4574c" d="M0 95 H760 C935 95 1045 69 1200 -21"/>
+                        <path pathLength="1" stroke="#3f86d8" d="M0 156 H300 C520 156 560 104 760 104 C940 104 1050 78 1200 -12"/>
+                    </svg>
+                    <ul class="hero-tools">
+                        <li><a href="#excel-value" style="--c: #17734a">엑셀 DRM AI</a></li>
+                        <li><a href="#student-check" style="--c: #c23b30">올인원 교사 도우미</a></li>
+                        <li><a href="#classboard-start" style="--c: #1d5fa8">교실 협업 보드</a></li>
+                    </ul>
+                </div>
+                <div class="hero-cast" aria-hidden="true">
+                    <img class="haesol" src="site-img/haesol.webp" width="560" height="1154" alt="">
+                    <img class="gaon" src="site-img/gaon.webp" width="560" height="1244" alt="">
+                    <img class="narae" src="site-img/narae.webp" width="560" height="1429" alt="">
+                    <img class="bori" src="site-img/bori.webp" width="420" height="255" alt="">
                 </div>
             </section>
 
             <section class="difference-overview" aria-labelledby="difference-overview-title">
-                <h2 id="difference-overview-title">DRM AI와 올인원 교사 도우미를 함께 쓰면 무엇이 달라질까요?</h2>
+                <h2 id="difference-overview-title">한 학기가 한 줄로 이어집니다</h2>
+                <p>앞에서 만든 자료가 다음 일의 재료가 됩니다. 교실 협업 보드는 올인원 교사 도우미에 들어 있습니다.</p>
+                <ol class="relay">
+                    <li style="--c: #c23b30"><b>설계</b><em>올인원 수업·평가 설계</em><span>성취기준에서 지도안, 활동지, 채점기준표까지 만듭니다.</span></li>
+                    <li style="--c: #17734a"><b>출제</b><em>엑셀 DRM AI</em><span>행마다 조건을 적으면 문항을 한 번에 만듭니다.</span></li>
+                    <li style="--c: #1d5fa8"><b>수업</b><em>교실 협업 보드</em><span>자료를 함께 보고 학생의 글을 모읍니다.</span></li>
+                    <li style="--c: #c23b30"><b>평가</b><em>올인원 평가업무도우미</em><span>AI 초안을 선생님이 확인하고 확정합니다.</span></li>
+                    <li style="--c: #17734a"><b>기록</b><em>엑셀 DRM AI와 학생부 점검</em><span>관찰한 근거로 초안을 쓰고 기재 규정을 살핍니다.</span></li>
+                </ol>
+                <h3>함께 쓰면 무엇이 달라질까요?</h3>
                 <p>
                     DRM AI와 올인원 교사 도우미는 엑셀을 단순한 계산표가 아니라 <strong>교원 업무를 빠르고 안전하게 처리하는 작업대</strong>로 바꿔 줍니다.
                     어려운 코딩을 몰라도 예산, 문서, 학생 자료, AI 결과를 한곳에서 정리하고 필요한 기능으로 바로 연결할 수 있어 초보자도 쉽게 시작할 수 있습니다.
@@ -2059,23 +1952,20 @@
             <!-- 1. AI 시대에 교사가 엑셀을 사용할 때 얻게 되는 강력한 유익 -->
             <section id="excel-value">
                 <div class="section-header">
-                    <h2>1. AI 시대, 교사가 엑셀을 사용할 때 얻는 강력한 유익</h2>
-                    <p>인공지능과 엑셀의 결합은 교사 생산성을 무한대로 늘려줍니다.</p>
+                    <h2><span class="no">1.</span>AI 시대, 교사가 엑셀을 사용할 때 얻는 강력한 유익</h2>
+                    <p>정리된 표 하나가 반복 업무를 한 번에 풀어 줍니다.</p>
                 </div>
 
                 <div class="grid-cards">
                     <div class="glass-card">
-                        <div class="card-icon icon-cyan">🤖</div>
                         <h3>AI는 '정리된 표'를 가장 좋아합니다</h3>
                         <p>생성형 AI(GPT, Gemini)에 줄글로 질문을 던지는 것은 효율이 낮습니다. 엑셀의 행과 열 구조로 정돈된 데이터를 활용하면, AI는 완벽한 일관성과 형식에 맞춰 맞춤형 평가 기록이나 수업 문항을 생성할 수 있습니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-purple">⚡</div>
                         <h3>수백 명의 처리를 한 번에 (병렬 처리)</h3>
                         <p>웹에서 ChatGPT 창을 열고 학생 30명의 생활기록부 의견이나 오탈자를 하나씩 붙여넣어 수정하는 것은 여전히 노동입니다. DRM AI는 엑셀 셀 값을 한 번에 API로 보내 <strong>30명이든 300명이든 채팅 방식보다 대폭 절감된 시간 안에</strong> 동시에 처리 결과를 받아옵니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-green">⏰</div>
                         <h3>순수 교육과 지도 연구 시간 확보</h3>
                         <p>수업 지도안의 문항 출제, 학생부 규정 위반 검사, PDF 분할 저장 등 불필요하게 시간을 잡아먹는 '기계적 반복 작업'을 자동화하여 업무 스트레스를 획기적으로 줄이고 학생들과 눈을 맞출 시간을 보장해 줍니다.</p>
                     </div>
@@ -2085,7 +1975,7 @@
             <!-- 2. 엑셀 사용에서 필수적으로 알아야할 데이터 상식 -->
             <section id="excel-basics">
                 <div class="section-header">
-                    <h2>2. 데이터 자동화를 위해 꼭 지켜야 할 '절대 규칙' 4가지</h2>
+                    <h2><span class="no">2.</span>데이터 자동화를 위해 꼭 지켜야 할 '절대 규칙' 4가지</h2>
                     <p>기본기 없는 엑셀은 AI의 분석과 처리를 가로막는 장애물입니다.</p>
                 </div>
 
@@ -2327,7 +2217,7 @@
             <!-- 3. 행과 열, 프롬프트, 추가 프롬프트 병렬처리의 개념 이해 -->
             <section id="parallel-concept">
                 <div class="section-header">
-                    <h2>3. 행과 열, 프롬프트, 그리고 추가 프롬프트 병렬처리</h2>
+                    <h2><span class="no">3.</span>행과 열, 프롬프트, 그리고 추가 프롬프트 병렬처리</h2>
                     <p>엑셀과 AI 연동의 핵심 원리를 인터랙티브 시뮬레이션으로 쉽게 파악해 보세요.</p>
                 </div>
 
@@ -2337,15 +2227,15 @@
                         <li><strong>행(Row)</strong>: 엑셀의 가로줄로, 개별 처리 단위인 <strong>1개의 문항 정보</strong>가 들어갑니다.</li>
                         <li><strong>열(Column)</strong>: 엑셀의 세로줄로, 출제에 반영할 <strong>변수(내용영역, 발문/문항 유형, 정답 번호, 난이도 등)</strong>를 분할하여 지정합니다.</li>
                         <li><strong>프롬프트 (Prompt)</strong>: AI가 지켜야 할 메인 지침서(역할, 2022 개정 교육과정 기준, 5지선다 포맷 등). <a href="javascript:void(0);" onclick="openPromptWindow('questions-prompt', '시험 출제 위원 지침 프롬프트')" style="color:var(--accent-cyan); text-decoration: underline;">[프롬프트_출제0617.txt]</a></li>
-                        <li><strong>추가 프롬프트 (Extra Prompt)</strong>: 각 행의 데이터를 헤더명과 수식으로 연결하여 한 편의 구체적인 요 청문서로 조합한 것입니다. <a href="출제자료0618.xlsx" style="color:var(--accent-cyan); text-decoration: underline;">[출제자료0618.xlsx]</a>의 H열 구조를 참조합니다.</li>
+                        <li><strong>추가 프롬프트 (Extra Prompt)</strong>: 각 행의 데이터를 헤더명과 수식으로 연결하여 한 편의 구체적인 요청문서로 조합한 것입니다. <a href="출제자료0618.xlsx" style="color:var(--accent-cyan); text-decoration: underline;">[출제자료0618.xlsx]</a>의 H열 구조를 참조합니다.</li>
                         <li><strong>병렬처리 (Parallel Processing)</strong>: 수십 개의 행을 AI에게 동시에 전달하여 몇 시간 걸릴 출제 작업을 단 몇 분 만에 완료하는 기술입니다.</li>
                     </ul>
                 </div>
 
-                <!-- 🖥️ 인터랙티브 병렬처리 시뮬레이터 -->
+                <!-- 인터랙티브 병렬처리 시뮬레이터 -->
                 <div class="simulator">
                     <div class="sim-title">
-                        <span>🛠️ DRM AI 엑셀 병렬 문항 출제 시뮬레이터</span>
+                        <span>DRM AI 엑셀 병렬 문항 출제 시뮬레이터</span>
                         <span style="font-size: 0.85rem; color: var(--accent-purple); font-family: var(--font-code);">gemini-3.5-flash-powered</span>
                     </div>
 
@@ -2410,10 +2300,10 @@
                             </div>
                             <div>
                                 <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">H열 결합 수식 결과 (추가 프롬프트)</span>
-                                <div class="prompt-box" id="extraPromptView" style="color: #60a5fa; min-height: 80px;">[AI 출제 시작]을 누르면 각 행의 추가 프롬프트가 동적으로 구성됩니다.</div>
+                                <div class="prompt-box" id="extraPromptView" style="color: #1d5fa8; min-height: 80px;">[AI 출제 시작]을 누르면 각 행의 추가 프롬프트가 동적으로 구성됩니다.</div>
                             </div>
                             <button class="btn-neon" id="startBtn" onclick="runSimulation()">
-                                🚀 AI 병렬 출제 시작
+                                AI 병렬 출제 시작
                             </button>
                         </div>
                     </div>
@@ -2421,7 +2311,7 @@
                     <!-- 퀴즈 출력 결과 -->
                     <div class="quiz-output" id="quizOutputBox">
                         <div class="quiz-output-title">
-                            <span>📝 실시간 생성된 사회과 문항 산출물 (Gemini Output)</span>
+                            <span>실시간 생성된 사회과 문항 산출물 (Gemini Output)</span>
                         </div>
                         <div class="quiz-body" id="quizBodyText"></div>
                     </div>
@@ -2431,25 +2321,20 @@
             <!-- 4. 올인원교사도우미를 통해 학생부를 쉽게 점검하는 과정 이해 -->
             <section id="student-check">
                 <div class="section-header">
-                    <h2>4. 올인원 교사 도우미를 통한 학생부(생활기록부) 점검 프로세스</h2>
+                    <h2><span class="no">4.</span>올인원 교사 도우미를 통한 학생부(생활기록부) 점검 프로세스</h2>
                     <p>개인정보 보호와 금지어 검출을 원클릭으로 완벽하게 제어합니다.</p>
                 </div>
 
                 <div class="grid-cards" style="grid-template-columns: 1fr; margin-bottom: 3rem;">
-                    <div class="glass-card" style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
-                        <div style="flex: 1; min-width: 300px;">
-                            <h3>생활기록부 오류 검출을 위한 4가지 대응책</h3>
-                            <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7;">
-                                올인원 교사 도우미는 교육청 및 학교 정보보안/학생부 작성 지침에 부합하도록 문서를 점검합니다.<br><br>
-                                🔴 <strong>학생부 기재 금지 단어 적발</strong>: 교내대회, 대회 수상실적, 사교육 유발 단어(유튜브, 학원, 외부 단체명 등) 및 어학 시험 성적 등 나이스 필터 단어 검출.<br>
-                                🟠 <strong>문법 및 부적절 단어 오류</strong>: 1인칭 시점 단어("나의", "내가", "우리들"), 감정 및 주관적 묘사("깨달음", "느낌") 또는 2칸 이상의 무의미한 연속 공백 검출.<br>
-                                🔵 <strong>개인정보 및 출력정보 완벽 제거</strong>: 교사 간 교차 검토 및 점검 공유 과정에서 발생할 수 있는 보안 노출을 막기 위해, 워터마크, 출력자 인적사항, IP 정보 등을 PDF 레이어에서 원클릭으로 소거.<br>
-                                🟢 <strong>학생 개별 학생부 파일 종합 검사</strong>: DRM AI의 행단위 병렬 처리 기능과 특화된 점검 프롬프트를 활용하여 학생별 PDF 파일의 전 영역을 대상으로 기재 금지사항 및 누락 오류, 맥락 검사를 원클릭으로 일괄 자동 종합 분석.
-                            </p>
-                        </div>
-                        <div style="flex: 0.8; min-width: 280px; max-width: 400px; border-radius: 12px; overflow: hidden; border: 1px solid var(--panel-border);">
-                            <img src="student_record_process.jpg" alt="제미나이 행단위 병렬 학생부 분석 및 마스킹 공정 흐름도" style="width: 100%; height: auto; display: block;">
-                        </div>
+                    <div class="glass-card">
+                        <h3>생활기록부 오류 검출을 위한 4가지 대응책</h3>
+                        <p>올인원 교사 도우미는 교육청 및 학교 정보보안/학생부 작성 지침에 부합하도록 문서를 점검합니다.</p>
+                        <ul class="checks">
+                            <li><strong>학생부 기재 금지 단어 적발</strong> 교내대회, 대회 수상실적, 사교육 유발 단어(유튜브, 학원, 외부 단체명 등) 및 어학 시험 성적 등 나이스 필터 단어 검출.</li>
+                            <li><strong>문법 및 부적절 단어 오류</strong> 1인칭 시점 단어("나의", "내가", "우리들"), 감정 및 주관적 묘사("깨달음", "느낌") 또는 2칸 이상의 무의미한 연속 공백 검출.</li>
+                            <li><strong>개인정보 및 출력정보 완벽 제거</strong> 교사 간 교차 검토 및 점검 공유 과정에서 발생할 수 있는 보안 노출을 막기 위해, 워터마크, 출력자 인적사항, IP 정보 등을 PDF 레이어에서 원클릭으로 소거.</li>
+                            <li><strong>학생 개별 학생부 파일 종합 검사</strong> DRM AI의 행단위 병렬 처리 기능과 특화된 점검 프롬프트를 활용하여 학생별 PDF 파일의 전 영역을 대상으로 기재 금지사항 및 누락 오류, 맥락 검사를 원클릭으로 일괄 자동 종합 분석.</li>
+                        </ul>
                     </div>
                 </div>
 
@@ -2462,7 +2347,7 @@
                     <div class="step-card">
                         <div class="step-top">
                             <span class="step-badge">Step 1</span>
-                            <h4>📁 검토 파일 유형 정하기(doc, pdf)</h4>
+                            <h4>검토 파일 유형 정하기(doc, pdf)</h4>
                             <p>나이스에서 출력한 원본 생활기록부 자료의 파일 형식을 확인합니다. 개별 파일이나 소량 검토는 워드(.doc) 검사 흐름으로, 매우 많은 파일을 대량으로 검사하는 경우 PDF 검사 흐름으로 유형을 결정합니다.</p>
                         </div>
                         <span class="step-tool">1단계: 파일 분류</span>
@@ -2470,7 +2355,7 @@
                     <div class="step-card">
                         <div class="step-top">
                             <span class="step-badge">Step 2</span>
-                            <h4>🔍 각 파일 유형에 맞는 기능 수행</h4>
+                            <h4>각 파일 유형에 맞는 기능 수행</h4>
                             <p>결정한 파일 유형에 맞게 자동 점검 기능을 가동합니다. 워드 파일은 '학생부 항목별 워드파일검사'를, PDF 파일은 'PDF 하이라이트 처리, 엑셀 저장'을 실행하여 기재 금지어를 1차 검출합니다.</p>
                         </div>
                         <span class="step-tool">2단계: 자동 검출</span>
@@ -2478,7 +2363,7 @@
                     <div class="step-card">
                         <div class="step-top">
                             <span class="step-badge">Step 3</span>
-                            <h4>✍️ 필요시 추가 하이라이트 표시</h4>
+                            <h4>필요시 추가 하이라이트 표시</h4>
                             <p>일괄 검출된 보고서 외에도, MS Word의 기본 맞춤법 검사 기능을 활용해 문맥이나 규정에 맞지 않는 표현을 2차 수동 강조 표시합니다.</p>
                         </div>
                         <span class="step-tool">3단계: 상세 검토</span>
@@ -2486,7 +2371,7 @@
                     <div class="step-card">
                         <div class="step-top">
                             <span class="step-badge">Step 4</span>
-                            <h4>📄 하이라이트된 부분만 PDF로 추출</h4>
+                            <h4>하이라이트된 부분만 PDF로 추출</h4>
                             <p>정정 대조표 작성을 위해, 주석 및 하이라이트로 강조된 페이지만을 따로 수집하는 'PDF 주석 페이지 추출, 엑셀 저장' 기능을 실행하여 실제 정정이 필요한 오탈자 영역만 깔끔하게 추출합니다.</p>
                         </div>
                         <span class="step-tool">4단계: 정정 대상 추출</span>
@@ -2494,20 +2379,20 @@
                     <div class="step-card">
                         <div class="step-top">
                             <span class="step-badge">Step 5</span>
-                            <h4>📝 원본 수정 안내</h4>
+                            <h4>원본 수정 안내</h4>
                             <p>최종적으로 정정 대상 부분만 모은 주석 추출본 PDF 파일과 엑셀 리포트 목록을 담당 교사에게 전달하여 나이스(NEIS) 시스템의 원본 생활기록부 내용을 고치도록 수정 안내를 진행합니다.</p>
                         </div>
                         <span class="step-tool">5단계: NEIS 원본 반영</span>
                     </div>
                 </div>
                 
-                <h3 style="text-align: center; margin-bottom: 2rem;">🛠️ 작업 상황별 학생부 점검 최적 프로세스 가이드</h3>
+                <h3 style="text-align: center; margin-bottom: 2rem;">작업 상황별 학생부 점검 최적 프로세스 가이드</h3>
                 
                 <!-- 탭 메뉴 내비게이션 -->
                 <div class="tab-nav">
-                    <button class="tab-btn" onclick="switchTab('scenario-a')">📂 유형 A: 개별 워드(.docx) 금지어 일괄 검사</button>
-                    <button class="tab-btn" onclick="switchTab('scenario-b')">✂️ 유형 B: 학생별 PDF 개인정보 삭제 및 AI 병렬 검사</button>
-                    <button class="tab-btn active" onclick="switchTab('scenario-c')">⚡ 유형 C: 제미나이 과세특 생성 후 하이라이트 검사·나이스 바이트 계산</button>
+                    <button class="tab-btn" onclick="switchTab('scenario-a')">유형 A: 개별 워드(.docx) 금지어 일괄 검사</button>
+                    <button class="tab-btn" onclick="switchTab('scenario-b')">유형 B: 학생별 PDF 개인정보 삭제 및 AI 병렬 검사</button>
+                    <button class="tab-btn active" onclick="switchTab('scenario-c')">유형 C: 제미나이 과세특 생성 후 하이라이트 검사·나이스 바이트 계산</button>
                 </div>
 
                 <!-- 탭 콘텐츠 패널 -->
@@ -2519,7 +2404,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 1</span>
-                                    <h4>📁 개별 워드 준비</h4>
+                                    <h4>개별 워드 준비</h4>
                                     <p>검사할 학생들의 항목별 워드 파일(.doc)들을 단일 폴더에 한꺼번에 준비합니다. <strong>(※ 중요: 나이스에서 내려받은 원본 .doc 형식이어야 하며, 한글과컴퓨터 한워드에서 열고 저장한 파일로는 절대 작업할 수 없습니다.)</strong></p>
                                 </div>
                                 <span class="step-tool">작업 대상 준비</span>
@@ -2527,7 +2412,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 2</span>
-                                    <h4>🔍 금지어 일괄 검사</h4>
+                                    <h4>금지어 일괄 검사</h4>
                                     <p>올인원 도우미의 '학생부 항목별 워드파일검사'를 실행하고, 대상 폴더와 검사 패턴을 지정합니다.</p>
                                 </div>
                                 <span class="step-tool">올인원 도우미 기능</span>
@@ -2535,7 +2420,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 3</span>
-                                    <h4>📊 오류 보고서 추출</h4>
+                                    <h4>오류 보고서 추출</h4>
                                     <p>오류 부분이 노란색 하이라이트로 표시된 검사결과 워드 파일과 요약 엑셀 결과 보고서를 확인합니다. <strong>(※ 중요: 한글과컴퓨터 한워드가 아닌, 반드시 Microsoft Word(MS 워드) 프로그램으로 파일을 열어 작업합니다. 필요시 MS워드의 검토 - 맞춤법 기능 사용)</strong></p>
                                 </div>
                                 <span class="step-tool">자동 리포트 확인</span>
@@ -2543,7 +2428,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 4</span>
-                                    <h4>✍️ 원본 파일 최종 수정</h4>
+                                    <h4>원본 파일 최종 수정</h4>
                                     <p>검출된 기재 금지 단어(수상, 유튜브 등)와 문법적 오류(1인칭 표현, 연속 공백 등)를 나이스에 최종 반영합니다.</p>
                                 </div>
                                 <span class="step-tool">최종 정정 반영</span>
@@ -2558,7 +2443,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 1</span>
-                                    <h4>📄 학생별 PDF 파일 준비</h4>
+                                    <h4>학생별 PDF 파일 준비</h4>
                                     <p>나이스에서 분할 내려받기 하거나 'PDF 페이지 지정 분할'로 쪼갠 학급별/학생별 개별 PDF 파일들을 한 폴더에 깔끔하게 수집해 둡니다.</p>
                                 </div>
                                 <span class="step-tool">작업 대상 PDF 준비</span>
@@ -2566,7 +2451,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 2</span>
-                                    <h4>🛡️ 개인정보 일괄 삭제 실행</h4>
+                                    <h4>개인정보 일괄 삭제 실행</h4>
                                     <p>AI 검사 전 개인정보 및 출력 보안 노출을 선제 방지하기 위해, 올인원 도우미의 '개인정보 삭제 실행'을 적용하여 출력자 정보와 컴퓨터 IP 등을 일괄 제거합니다.</p>
                                 </div>
                                 <span class="step-tool">개인정보 제거 기능</span>
@@ -2574,7 +2459,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 3</span>
-                                    <h4>⚡ DRM AI 행단위 병렬 검사</h4>
+                                    <h4>DRM AI 행단위 병렬 검사</h4>
                                     <p>개인정보가 정화된 PDF 경로가 정돈된 엑셀 데이터를 바탕으로, DRM AI의 제미나이 행단위 병렬처리 엔진을 구동해 학생부 기록 오류와 금지어를 일괄 분석합니다.</p>
                                 </div>
                                 <span class="step-tool">DRM AI 병렬 처리</span>
@@ -2582,7 +2467,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 4</span>
-                                    <h4>📊 검증 분석 및 최종 정정</h4>
+                                    <h4>검증 분석 및 최종 정정</h4>
                                     <p>병렬 처리 완료와 동시에 자동 출력된 위반 보고서 엑셀 파일을 대조 확인하며, 검출된 오류 의심 요소를 걸러내어 나이스 생기부 내용을 안전하게 정정합니다.</p>
                                 </div>
                                 <span class="step-tool">오류 분석 및 최종 정정</span>
@@ -2596,7 +2481,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 1</span>
-                                    <h4>📄 항목별 통합 PDF 준비</h4>
+                                    <h4>항목별 통합 PDF 준비</h4>
                                     <p>나이스에서 학생별이 아닌 '과세특', '창체', '독서' 등 공통 항목별로 일괄 출력된 학급/학년 단위 통합 PDF를 준비합니다.</p>
                                 </div>
                                 <span class="step-tool">항목별 통합 PDF</span>
@@ -2604,7 +2489,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 2</span>
-                                    <h4>🔍 기재 금지어 분석/하이라이트</h4>
+                                    <h4>기재 금지어 분석/하이라이트</h4>
                                     <p>올인원 도우미의 'PDF 하이라이트 처리, 엑셀 저장'을 실행하여 전체 학생 데이터 내의 금지 단어들을 자동 적발하고 강조 표시합니다.</p>
                                 </div>
                                 <span class="step-tool">올인원 도우미 기능</span>
@@ -2612,7 +2497,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 3</span>
-                                    <h4>🛡️ 학생별 분할·개인정보 삭제</h4>
+                                    <h4>학생별 분할&#8288;·개인정보 삭제</h4>
                                     <p>학생 배부용 PDF가 필요할 때는 'PDF 페이지 지정 분할'의 학생별 학생부 PDF 분할을 실행한 뒤, 출력자 계정·출력 IP 등은 개인정보 삭제 실행으로 제거합니다.</p>
                                 </div>
                                 <span class="step-tool">12. PDF 페이지 지정 분할</span>
@@ -2620,7 +2505,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 4</span>
-                                    <h4>📊 교사용 점검 대장 엑셀화</h4>
+                                    <h4>교사용 점검 대장 엑셀화</h4>
                                     <p>하이라이트 적발된 영역의 텍스트와 학생 명단을 엑셀 파일로 일괄 추출하여 교사용 내부 최종 검토 데이터로만 보관·점검합니다.</p>
                                 </div>
                                 <span class="step-tool">엑셀 추출 결과물 (배부 절대 금지)</span>
@@ -2635,7 +2520,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 1</span>
-                                    <h4>📊 파일 경로 시트 구조화</h4>
+                                    <h4>파일 경로 시트 구조화</h4>
                                     <p>학생들이 제출한 포트폴리오, 발표 동영상, 한글/PDF 보고서 등의 파일 경로(동시 3개 가능)와 교사의 기초 관찰 메모 텍스트를 엑셀 시트에 정리합니다. DRM AI의 '일반 기능 - 폴더 파일 목록'을 사용하면 1초 만에 경로를 일괄 수집할 수 있습니다.</p>
                                 </div>
                                 <span class="step-tool">올인원 도우미 연동 & 일반 기능</span>
@@ -2643,7 +2528,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 2</span>
-                                    <h4>✍️ 작성 지침 프롬프트 설정</h4>
+                                    <h4>작성 지침 프롬프트 설정</h4>
                                     <p>교육과정 성취기준, 반영할 행동 역량, 기재 금지 단어(사교육 유발 단어 등) 기준을 정교하게 세운 프롬프트를 메인 지침서로 설정합니다.</p>
                                 </div>
                                 <span class="step-tool">작성 지침 프롬프트 설정</span>
@@ -2651,7 +2536,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 3</span>
-                                    <h4>⚡ 제미나이 행단위 병렬 생성</h4>
+                                    <h4>제미나이 행단위 병렬 생성</h4>
                                     <p>DRM AI의 제미나이 병렬 처리 엔진을 가동하면, AI가 각 행의 파일 경로를 자동으로 확인해 문서 본문을 해석한 뒤 관찰 텍스트와 종합하여 30명이든 100명이든 채팅 방식보다 대폭 절감된 시간 안에 맞춤형 과세특을 결과 셀에 동시 다발적으로 자동 입력합니다.</p>
                                 </div>
                                 <span class="step-tool">DRM AI 병렬 처리</span>
@@ -2659,7 +2544,7 @@
                             <div class="step-card">
                                 <div class="step-top">
                                     <span class="step-badge">Step 4</span>
-                                    <h4>🔎 하이라이트 검사·나이스 바이트 계산</h4>
+                                    <h4>하이라이트 검사&#8288;·나이스 바이트 계산</h4>
                                     <p>생성된 과세특 결과 열을 선택한 뒤 DRM AI의 '하이라이트 검사'로 기재 금지어, 연속 공백, 부적절 표현을 먼저 표시합니다. 이어서 '템플릿' 중 '나이스 바이트 계산'을 적용해 나이스 입력 기준에 맞는 글자 수와 바이트를 한 번에 확인합니다.</p>
                                 </div>
                                 <span class="step-tool">DRM AI 하이라이트 검사 & 템플릿</span>
@@ -2667,9 +2552,9 @@
                         </div>
 
                         <!-- 제미나이 생기부(과세특) 병렬 처리 시뮬레이터 -->
-                        <div class="simulator" style="margin-top: 2rem; background: #faf8f5; border: 1px solid var(--panel-border);">
+                        <div class="simulator" style="margin-top: 2rem; background: #f6faf7; border: 1px solid var(--panel-border);">
                             <div class="sim-title" style="border-bottom: 2px double var(--panel-border);">
-                                <span>🛠️ DRM AI 제미나이 행단위 병렬 생기부(과세특) 생성 시뮬레이터</span>
+                                <span>DRM AI 제미나이 행단위 병렬 생기부(과세특) 생성 시뮬레이터</span>
                                 <span style="font-size: 0.85rem; color: var(--accent-purple); font-family: var(--font-code);">gemini-3.5-flash-powered</span>
                             </div>
 
@@ -2733,10 +2618,10 @@
                                     </div>
                                     <div>
                                         <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">실시간 제미나이 분석 로그</span>
-                                        <div class="prompt-box" id="studentExtraPromptView" style="color: #c084fc; min-height: 100px; height: 120px;">[과세특 생성 시작]을 누르면 제미나이가 학생별 텍스트와 증빙 파일 내용을 유기적으로 분석하는 과정이 여기에 시각화됩니다.</div>
+                                        <div class="prompt-box" id="studentExtraPromptView" style="color: #7a3fb0; min-height: 100px; height: 120px;">[과세특 생성 시작]을 누르면 제미나이가 학생별 텍스트와 증빙 파일 내용을 유기적으로 분석하는 과정이 여기에 시각화됩니다.</div>
                                     </div>
                                     <button class="btn-neon" id="studentStartBtn" onclick="runStudentSimulation()" style="background: var(--accent-purple);">
-                                        🚀 제미나이 행단위 병렬 과세특 생성 시작
+                                        제미나이 행단위 병렬 과세특 생성 시작
                                     </button>
                                 </div>
                             </div>
@@ -2744,7 +2629,7 @@
                             <!-- 학생부 출력 결과 -->
                             <div class="quiz-output" id="studentOutputBox" style="margin-top: 1.5rem; background: #ffffff; border: 1px dashed var(--accent-purple); border-radius: 8px; padding: 1.25rem;">
                                 <div class="quiz-output-title">
-                                    <span>📝 실시간 생성된 학생별 과세특 초안 산출물 (Gemini Output)</span>
+                                    <span>실시간 생성된 학생별 과세특 초안 산출물 (Gemini Output)</span>
                                 </div>
                                 <div class="quiz-body" id="studentBodyText"></div>
                             </div>
@@ -2752,14 +2637,14 @@
 
                         <!-- 파일 경로 포맷 완벽 가이드 -->
                         <div class="glass-card" style="margin-top: 2rem; border-color: var(--panel-border); background-color: #ffffff;">
-                            <h3 style="font-family: var(--font-title); color: var(--accent-purple); border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem; margin-bottom: 1rem;">💡 초보 교사를 위한 '학생 파일 경로' 포맷 가이드</h3>
+                            <h3 style="font-family: var(--font-main); color: var(--accent-purple); border-bottom: 1px solid var(--panel-border); padding-bottom: 0.5rem; margin-bottom: 1rem;">초보 교사를 위한 '학생 파일 경로' 포맷 가이드</h3>
                             <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
                                 DRM AI의 제미나이 엔진은 단순한 글자 검사뿐만 아니라, 선생님이 엑셀에 작성한 <strong>물리적 파일 경로를 스스로 따라가서 해당 문서를 읽고 분석</strong>합니다. 파일 경로는 엑셀 시트에 입력될 때 아래와 같이 로컬 경로 형식으로 지정합니다.
                             </p>
                             
                             <table class="fake-excel" style="font-size: 0.85rem; width: 100%; margin-bottom: 1.5rem; border-collapse: collapse;">
                                 <thead>
-                                    <tr style="background: #f7f4eb;">
+                                    <tr style="background: #edf5f0;">
                                         <th style="width: 25%;">경로 포맷 유형</th>
                                         <th style="width: 40%;">실제 엑셀 기재 예시</th>
                                         <th style="width: 35%;">특징 및 활용 시점</th>
@@ -2774,8 +2659,8 @@
                                 </tbody>
                             </table>
 
-                            <div style="background-color: #fdfbf7; border-left: 4px solid var(--accent-cyan); padding: 1rem; border-radius: 4px; font-size: 0.92rem; line-height: 1.65; color: var(--text-primary);">
-                                <strong>🚀 왜 이 기능이 강력할까요? (초보 교사 강력 동기 부여)</strong><br>
+                            <div style="background-color: #f6faf7; border-left: 4px solid var(--accent-cyan); padding: 1rem; border-radius: 4px; font-size: 0.92rem; line-height: 1.65; color: var(--text-primary);">
+                                <strong>왜 이 기능이 강력할까요? (초보 교사 강력 동기 부여)</strong><br>
                                 예전에는 학생이 낸 수행평가 한글 파일이나 PDF 보고서를 일일이 개별 프로그램으로 열어보고, 관찰 기록을 메모장에서 따로 대조하며 세부능력 및 특기사항 한 줄을 작성하느라 많은 수작업이 필요했습니다. 이제는 엑셀 시트에 학생들의 <strong>로컬 절대 파일 경로와 교사의 관찰 텍스트</strong>를 딱 적어둔 뒤 <kbd>제미나이 행단위 병렬 처리 엔진</kbd> 버튼만 누르세요. 제미나이가 폴더 속 파일들을 <strong>행 단위 병렬로 즉시 읽고 해독</strong>하여, 수십 명의 학생별 맞춤형 세특 초안을 단 몇 분만에 정갈하게 완성해줍니다. 이후 동일한 결과 열에서 <strong>하이라이트 검사</strong>로 위험 표현을 모니터링하고, <strong>템플릿 - 나이스 바이트 계산</strong>으로 입력 가능 분량까지 간편하게 관리할 수 있어 업무가 대폭 간소화됩니다.
                             </div>
                         </div>
@@ -2786,7 +2671,7 @@
             <!-- 5. 올인원 교사 도우미 — 개념기반 탐구 수업·평가 설계 도우미 -->
             <section id="concept-inquiry">
                 <div class="section-header">
-                    <h2>5. 올인원 교사 도우미 — 개념기반 탐구 수업·평가 설계 도우미</h2>
+                    <h2><span class="no">5.</span>올인원 교사 도우미 — 개념기반 탐구 수업&#8288;·평가 설계 도우미</h2>
                     <p>국가교육과정 성취기준과 IB MYP 개념기반 탐구 구조를 연결하여, 단원 설계서부터 차시별 지도안·활동지·수행평가·채점기준표까지 한 번에 설계하고 한글·워드·PDF·엑셀로 바로 내보냅니다.</p>
                 </div>
 
@@ -2822,7 +2707,7 @@
                     </div>
 
                     <div class="install-alert" style="margin-bottom: 1rem;">
-                        <strong>📂 한 번의 내보내기로 교사용·학생용·원본 자료·수정본 백업 폴더가 자동 분리됩니다.</strong>
+                        <strong>한 번의 내보내기로 교사용·학생용·원본 자료·수정본 백업 폴더가 자동 분리됩니다.</strong>
                         실수로 교사용 채점기준이나 IB 전문용어가 학생 유인물에 섞여 배포되는 일을 구조적으로 막아 줍니다.
                     </div>
 
@@ -2847,7 +2732,7 @@
                 </div>
 
                 <!-- 생성 가능한 파일 전수 목록 -->
-                <h3 class="ci-subhead">📋 만들 수 있는 파일 전체 목록 (5개 묶음 · 24개 항목)</h3>
+                <h3 class="ci-subhead">만들 수 있는 파일 전체 목록 (5개 묶음 &#8288;· 24개 항목)</h3>
                 <p class="ci-sublead">
                     단추를 눌러 필요한 문서 묶음만 골라 볼 수 있습니다. 기본 설계만 실행해도 단원·수업·평가 핵심 문서가 일괄 생성되며, 단원 설계서·수업 자료와 함께 선택하면 <strong>단원 계획서 1형·2형은 추가 AI 요금 없이</strong> 함께 만들어집니다(일부 설계에서는 차시 흐름 단계가 추가될 수 있음).
                 </p>
@@ -3061,60 +2946,54 @@
                 </p>
 
                 <!-- IB 수업 및 학교 교육과정 운영상 실질적 도움 6가지 -->
-                <h3 class="ci-subhead">🌿 이 파일들이 IB 수업과 학교 교육과정 운영에 주는 6가지 실질적 도움</h3>
+                <h3 class="ci-subhead">이 파일들이 IB 수업과 학교 교육과정 운영에 주는 6가지 실질적 도움</h3>
                 <p class="ci-sublead">
                     단순히 AI에게 글 한 편을 받아 복사해 넣는 방식과 달리, <strong>국가교육과정 준수·IB 개념기반 탐구 정렬·학교 학업성적관리 규정 보호·교실 직투입 인쇄</strong>까지 교사의 실제 운영 고민을 한 번에 해결합니다.
                 </p>
 
                 <div class="grid-cards">
                     <div class="glass-card">
-                        <div class="card-icon icon-purple">🧭</div>
                         <h3>1. 국가교육과정 × IB MYP 3단계 완벽 정렬</h3>
                         <p>한국 학교의 법정 성취기준을 따로 두고 IB 단원을 별개로 고민할 필요가 없습니다. 2022·2015 개정 성취기준 원문을 출발점으로 주요 개념·관련 개념·세계적 맥락·탐구 진술문(SOI)·사실/개념/논쟁 질문·ATL/ATT/IB 학습자상까지 <strong>탐구–실행–성찰 3단계</strong>로 촘촘히 연결해 교육과정 문해력과 수업 전문성을 동시에 끌어올립니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-cyan">📑</div>
                         <h3>2. 추가 요금 0원으로 단원 계획서 2종 동시 완성</h3>
                         <p>단원 설계서를 한 번 생성하면 교과협의회·학교 내부 공유에 알맞은 <strong>1형(요약형)</strong>과 한·영 정식 용어를 병기한 <strong>2형(탐구·실행·성찰 단계형)</strong> 단원 계획서가 추가 AI 호출 없이 동시에 완성됩니다(일부 설계에서는 차시 흐름 단계가 추가될 수 있음). 교과협의회, 수업 공개, 동료 장학 문서 준비 시간이 획기적으로 줄어듭니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-blue">🛡️</div>
                         <h3>3. 학교 평가계획 원문 잠금 &amp; 심의 안전장치</h3>
                         <p>이미 학업성적관리위원회 심의를 마친 학교 평가계획을 첨부하면 <strong>준수 모드</strong>에서 반영 비율·만점·기본점수·평가 요소·채점 단계 원문을 잠금 보존하고 AI는 수업 관찰 지표와 탐구 활동만 보강합니다. 반대로 평가계획을 새로 바꾸는 <strong>새 설계 모드</strong>에서는 심의용 제안서·변경 대조표를 따로 만들고 학생 유인물에 심의 전 초안 표지를 붙여 행정 실수를 원천 예방합니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-green">🧼</div>
                         <h3>4. 학생 공개 문서 전문용어 격리 &amp; 개인정보 차단</h3>
                         <p>교사용 설계 문서에는 MYP 정식 용어와 평가 기준을 충실히 담되, 학생에게 나눠 주는 문서(최대 8종)는 전용 폴더로 분리하고 <strong>MYP·기준 A~D 같은 교사용 전문용어를 자동 제거</strong>합니다. 또한 내보내기 직전 문서·표 파일에서 학번·반 결합 이름 패턴과 파일명 내 학생 정보 누출을 자동 검사해 교실 배부 부담을 덜어 줍니다(단독 실명·PDF/그림 파일은 교사 최종 확인 필요).</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-cyan">⏱️</div>
-                        <h3>5. 중 45분·고 50분 직투입 패키지 &amp; 교과 특화</h3>
+                        <h3>5. 중 45분&#8288;·고 50분 직투입 패키지 &amp; 교과 특화</h3>
                         <p>학교급에 맞춰 중학교 45분·고등학교 50분 지도안(약안·공개수업 세안), 바로 인쇄하는 학생 활동지, 쪽나눔된 형성·자기·동료 평가지와 성찰지가 한 세트로 나옵니다. 과학 실험·예술 과정일지·체육 운동기록·역사 사료분석·정보 가상자료 같은 <strong>교과 맞춤 양식</strong>과 <strong>수학 코드 정밀 도형·정답 독립 검산</strong>까지 지원해 교과별 현장 적용성이 높습니다.</p>
                     </div>
                     <div class="glass-card">
-                        <div class="card-icon icon-purple">💰</div>
-                        <h3>6. 50% 배치 절약 · 수정본 보호 · 투명한 사용량</h3>
+                        <h3>6. 50% 배치 절약 &#8288;· 수정본 보호 &#8288;· 투명한 사용량</h3>
                         <p>이미 등록한 평가업무도우미 AI 5모드 설정을 그대로 이어받아 <strong>지도안·활동지 50% 배치 할인</strong>(OpenAI·Google 선불)이나 <strong>유료 구독 계정(추가 API 요금 0원)</strong>으로 부담 없이 설계할 수 있습니다. 5가지 형식으로 내보낸 뒤 교사가 다듬은 파일은 자동 백업되고, 상단 <strong>[자세히] → [이 도우미 이번 달 사용량]</strong>에서 이 기능만의 비용(타 기능 미포함 · 구독 로그인 ₩0)을 투명하게 관리합니다.</p>
                     </div>
                 </div>
 
                 <!-- 3단계 사용 흐름 -->
-                <h3 class="ci-subhead">⚡ 3단계로 끝내는 개념기반 탐구 수업·평가 설계 흐름</h3>
+                <h3 class="ci-subhead">3단계로 끝내는 개념기반 탐구 수업&#8288;·평가 설계 흐름</h3>
                 <div class="install-steps" style="margin-bottom: 2.25rem;">
                     <div class="install-step">
                         <span class="step-badge">Step 1</span>
-                        <h4>대상 과목 · 평가계획 고르기</h4>
+                        <h4>대상 과목 &#8288;· 평가계획 고르기</h4>
                         <p>기본 내장된 중·고 2022/2015 개정 교육과정 팩에서 학년·과목·단원·차시 수를 고릅니다. 학교 평가계획이 바뀌었거나 고등학교 선택과목이라면 <strong>[평가계획 파일 반영…]</strong>으로 PDF·한글·워드·엑셀·텍스트(7종) 파일을 첨부해 추가 요금 없이 즉시 반영합니다.</p>
                     </div>
                     <div class="install-step">
                         <span class="step-badge">Step 2</span>
-                        <h4>문서 묶음 · 형식 선택 및 실행</h4>
+                        <h4>문서 묶음 &#8288;· 형식 선택 및 실행</h4>
                         <p>만들 묶음(단원 설계서, 단원 계획서 1·2형, 수업 자료, 평가 설계, 그림·음성)과 파일 형식(한글·워드·PDF·웹·엑셀)을 고른 뒤 <strong>[만들기]</strong> 또는 <strong>[배치로 만들기(50% 절약)]</strong>를 누릅니다.</p>
                     </div>
                     <div class="install-step">
                         <span class="step-badge">Step 3</span>
-                        <h4>단계별 확인 · 부분 재생성 · 일괄 내보내기</h4>
+                        <h4>단계별 확인 &#8288;· 부분 재생성 &#8288;· 일괄 내보내기</h4>
                         <p>생성된 단계별 결과를 미리 보고 마음에 안 드는 항목만 <strong>[이 행 다시 만들기]</strong>로 보완한 뒤 <strong>[모두 내보내기]</strong>를 누르면 교사용·학생용·자료 폴더와 <span class="mono">00_먼저 읽어 주세요.html</span>이 한 번에 완성됩니다.</p>
                     </div>
                 </div>
@@ -3128,12 +3007,12 @@
                     <div class="ci-workflow-cycle">
                         <div class="ci-cycle-card step-1">
                             <span class="step-badge">1단계 · 수업 전 설계</span>
-                            <h4>개념기반 탐구 수업·평가 설계 도우미</h4>
+                            <h4>개념기반 탐구 수업&#8288;·평가 설계 도우미</h4>
                             <p>단원 계획서(1·2형), 차시별 지도안, 학생 활동지, 수행평가 과제 안내문, 채점기준표, 형성·성찰지 일괄 생성</p>
                         </div>
                         <div class="ci-cycle-card step-2">
                             <span class="step-badge">2단계 · 수업 중 평가</span>
-                            <h4>평가업무도우미 (채점 · 출제)</h4>
+                            <h4>평가업무도우미 (채점 &#8288;· 출제)</h4>
                             <p>동일한 AI 키·구독 설정으로 학생 과제 초벌 채점, 서·논술형 피드백, 평가문항·그림 자동 생성 및 결과 엑셀화</p>
                         </div>
                         <div class="ci-cycle-card step-3">
@@ -3151,38 +3030,50 @@
                 </div>
             </section>
 
-            <!-- 6. 이용 동기를 최대한 이끌어 낼 수 있는 기타 내용 보완 -->
+            <!-- 6. 교실 협업 보드 첫 걸음 (새 창) -->
+            <section id="classboard-start">
+                <div class="board-band">
+                    <div>
+                        <div class="section-header">
+                            <h2><span class="no">6.</span>교실 협업 보드 첫 걸음</h2>
+                            <p>함께 보고, 각자 쓰고, 한 명씩 답하는 수업 보드입니다.</p>
+                        </div>
+                        <ul>
+                            <li><strong>함께</strong> 같은 자료를 보며 모둠이 한 판에 씁니다.</li>
+                            <li><strong>한 명씩</strong> 글 옆에서 평가하고 작성자에게만 보냅니다.</li>
+                            <li><strong>차곡차곡</strong> 확인한 피드백이 학생별 기록으로 남습니다.</li>
+                        </ul>
+                        <a class="btn-neon" href="%EA%B5%90%EC%8B%A4%20%ED%98%91%EC%97%85%20%EB%B3%B4%EB%93%9C%20%EC%B2%AB%20%EA%B1%B8%EC%9D%8C.html" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">교실 협업 보드 첫 걸음 열기&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                    </div>
+                    <figure class="board-shots">
+                        <img class="wide" src="site-img/board_teacher.webp" width="1400" height="910" loading="lazy" alt="선생님의 통합학습창. 관찰 메모를 학생과 함께 보며 수업하는 화면">
+                        <img class="phone" src="site-img/board_phone.webp" width="420" height="820" loading="lazy" alt="같은 자료가 열린 학생의 휴대폰 화면">
+                        <figcaption>선생님 화면과 학생 휴대폰. 이름과 자료는 가상입니다.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 7. 이용 동기를 최대한 이끌어 낼 수 있는 기타 내용 보완 -->
             <section id="motivation">
                 <div class="section-header">
-                    <h2>6. 엑셀과 올인원 도우미 도입으로 바뀌는 교사의 하루</h2>
+                    <h2><span class="no">7.</span>엑셀과 올인원 도우미 도입으로 바뀌는 교사의 하루</h2>
                     <p>수업·평가 설계부터 문항 출제, 수백 페이지 학생부 점검까지 교사의 하루가 달라집니다.</p>
                 </div>
 
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <div class="stat-number">6 Hrs</div>
-                        <div class="stat-label">수작업 문항 출제 및 검토</div>
-                        <div class="stat-desc">내용 영역 검토, 5지선다 글자 수 정렬 등</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">120 Sec</div>
-                        <div class="stat-label">DRM AI 병렬 처리 적용</div>
-                        <div class="stat-desc">30문항이 일관된 기준으로 자동 완성</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">1회 설계</div>
-                        <div class="stat-label">개념기반 수업·평가 세트 완성</div>
-                        <div class="stat-desc">단원 계획서·지도안·활동지·평가표 일괄 출력</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">0 건</div>
-                        <div class="stat-label">생기부 기재 규정 위반 적발</div>
-                        <div class="stat-desc">대비 못한 오탈자 및 수상 내역 오기재 해결</div>
-                    </div>
+                <div class="race">
+                    <dl>
+                        <div><dt>수작업으로 문항 출제와 검토 <b>6시간</b></dt><dd><i></i></dd></div>
+                        <div class="fast"><dt>DRM AI 병렬 처리로 30문항 생성 <b>120초</b></dt><dd><i></i></dd></div>
+                    </dl>
+                    <p>6시간과 120초를 같은 눈금으로 그렸습니다. 120초는 문항을 만드는 시간이고, 살피고 고치는 일은 선생님 몫으로 남습니다.</p>
+                </div>
+                <div class="gains">
+                    <div><b>한 번 설계로 한 세트</b><span>단원 계획서, 지도안, 활동지, 평가표를 함께 출력합니다.</span></div>
+                    <div><b>기재 규정 위반 0건을 목표로</b><span>오탈자와 수상 내역 오기재를 제출 전에 찾아냅니다.</span></div>
                 </div>
 
-                <div class="glass-card" style="background: #f7f4eb; border: 1px solid var(--panel-border);">
-                    <h3 style="text-align: center; color: var(--accent-cyan);">💡 교원의 업무 혁신 능력이 무기가 되는 시대</h3>
+                <div class="glass-card" style="background: #edf5f0; border: 1px solid var(--panel-border);">
+                    <h3 style="text-align: center; color: var(--accent-cyan);">교원의 업무 혁신 능력이 무기가 되는 시대</h3>
                     <p style="margin-top: 1rem; text-align: center; color: var(--text-secondary); line-height: 1.8;">
                         "엑셀은 컴퓨터 전공자나 행정실 선생님만 잘하면 되는 것 아닌가요?" 아닙니다.<br>
                         <strong>AI의 시대, 엑셀은 인공지능이라는 비서에게 내리는 가장 강력한 '업무 지시서'입니다.</strong><br>
@@ -3192,10 +3083,10 @@
                 </div>
             </section>
 
-            <!-- 7. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터 -->
+            <!-- 8. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터 -->
             <section id="install-guide" class="install-guide">
                 <div class="section-header">
-                    <h2>7. DRM AI 설치·업데이트 및 40분 실습 시뮬레이터</h2>
+                    <h2><span class="no">8.</span>DRM AI 설치&#8288;·업데이트 및 40분 실습 시뮬레이터</h2>
                     <p>처음 설치와 업데이트 모두 <strong>더블클릭 한 번</strong>으로 끝나는 자동 설치 설명서와, 설치 전후 언제든 <strong>브라우저에서 바로 열리는 실습 시뮬레이터</strong>로 핵심 기능을 약 40분 만에 익히는 길을 함께 안내합니다.</p>
                 </div>
 
@@ -3243,7 +3134,7 @@
                             <li><strong>③ 실제로 한 번 더</strong> — 시뮬레이터 사이트의 실습 자료 ZIP(약 0.3MB)을 내려받아 압축을 푼 뒤, 실습 엑셀 파일 6개로 설치한 추가 기능에서 같은 미션을 실행합니다. (이때는 실제 AI를 부르므로 미션 하나에 수십 원 수준의 요금이 듭니다)</li>
                         </ol>
                         <div class="install-actions" style="justify-content: center; margin-top: 1.5rem;">
-                            <a class="btn-neon install-cta-btn sim-launch-btn" href="https://dhsy3206.github.io/DRM-AI-Simulator/" target="_blank" rel="noopener noreferrer" title="새 창(탭)에서 열립니다 — dhsy3206.github.io"><span class="sim-launch-label">🎮 40분 실습 시뮬레이터 열기&nbsp;<span class="sim-launch-ext" aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></span></a>
+                            <a class="btn-neon install-cta-btn sim-launch-btn" href="https://dhsy3206.github.io/DRM-AI-Simulator/" target="_blank" rel="noopener noreferrer" title="새 창(탭)에서 열립니다 — dhsy3206.github.io"><span class="sim-launch-label">40분 실습 시뮬레이터 열기&nbsp;<span class="sim-launch-ext" aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></span></a>
                         </div>
                         <p class="sim-launch-note">
                             새 창(탭)으로 열리므로 이 안내 페이지는 그대로 남습니다.
@@ -3254,10 +3145,10 @@
                 </div>
             </section>
 
-            <!-- 8. 안내 영상 -->
+            <!-- 9. 안내 영상 -->
             <section id="video-guide" class="install-guide">
                 <div class="section-header">
-                    <h2>8. 안내 영상 및 전자책</h2>
+                    <h2><span class="no">9.</span>안내 영상 및 전자책</h2>
                     <p>DRM AI와 올인원 도우미의 주요 활용 방법과 설정 가이드를 영상으로 쉽게 확인해 보세요.</p>
                 </div>
 
@@ -3269,8 +3160,8 @@
                     </p>
 
                     <div class="install-doc-menu" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 2rem;">
-                        <a href="https://youtu.be/ir-ivnBtSsU" target="_blank" rel="noopener" style="grid-column: 1 / -1; background: #fdf7f0; border-color: #ecdcce; border-left: 4px solid var(--accent-cyan);">
-                            <span style="display: inline-block; background: rgba(208, 90, 63, 0.1); color: var(--accent-cyan); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem;">전체 합본</span>
+                        <a href="https://youtu.be/ir-ivnBtSsU" target="_blank" rel="noopener" style="grid-column: 1 / -1; background: #fff5f3; border-color: #d7e4dc; border-left: 4px solid var(--accent-cyan);">
+                            <span style="display: inline-block; background: rgba(194, 59, 48, 0.05); color: var(--accent-cyan); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem;">전체 합본</span>
                             <strong>1. 엑셀DRM AI, 올인원, 구글용DRM AI 전체합본영상</strong>
                             <span>영상 길이: 26분 | 엑셀 DRM AI, 올인원 교사 도우미, 구글용 DRM AI 세 서비스의 전체 흐름을 한 번에 살펴보는 종합 안내</span>
                         </a>
@@ -3340,23 +3231,18 @@
                     </div>
 
                     <!-- 맺음말 및 행동촉구 -->
-                    <div class="cta-section" style="margin-top: 2rem;">
+                    <div class="cta-section">
+                        <img src="site-img/haesol_bori.webp" width="560" height="809" loading="lazy" alt="">
                         <h3>혁신적인 스마트 교무실, 지금 바로 함께 만들어 볼까요?</h3>
                         <p>학교의 보안을 지키면서 AI 기능을 최대로 사용할 수 있는 최선의 파트너. 위 안내 영상들과 DRM AI 설치·업데이트 안내, 40분 실습 시뮬레이터를 확인한 뒤, 교사용 연수 자료로 실제 활용 흐름까지 이어서 살펴보세요.</p>
-                        <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                            <a href="https://drive.google.com/file/d/1YO0zt8nEY-OM5K1S00wUHviGdUXLTzs2/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration: none;">
-                                <button class="btn-neon" style="padding: 1rem 2.5rem; font-size: 1.1rem; background: var(--accent-cyan);">
-                                    📙 교사용 스마트 연수 전자책 열기
-                                </button>
-                            </a>
-                        </div>
+                        <a class="cta" href="https://drive.google.com/file/d/1YO0zt8nEY-OM5K1S00wUHviGdUXLTzs2/view?usp=sharing" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">교사용 스마트 연수 전자책 열기&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
                     </div>
                 </div>
             </section>
 
             <!-- 푸터 -->
             <footer>
-                <p>본 자료는 DRM AI v11.0 및 All-in-One Assistant v9.7 기준을 바탕으로 제작되었습니다.</p>
+                <p>본 자료는 DRM AI v11.0 및 All-in-One Assistant v9.7 기준을 바탕으로 제작되었습니다. 교실 협업 보드 안내는 올인원 교사 도우미 v10.3 기준입니다.</p>
                 <p style="margin-top: 0.5rem;">저작권 © 2026 하늘을 보자. All rights reserved. | <a href="#hero-section">맨 위로 이동</a></p>
             </footer>
         </main>
@@ -3490,7 +3376,7 @@
                         // 모든 병렬 처리 완료
                         setTimeout(() => {
                             startBtn.disabled = false;
-                            startBtn.innerHTML = '🚀 AI 병렬 출제 시작';
+                            startBtn.innerHTML = 'AI 병렬 출제 시작';
                             
                             // 최종 결과 퀴즈 영역에 3개 세트 병렬 출력
                             quizOutputBox.style.display = 'block';
@@ -3498,15 +3384,15 @@
                                 <div style="display: flex; flex-direction: column; gap: 2rem;">
                                     <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1.5rem;">
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[1번 문항 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[1].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[1].output}</pre>
                                     </div>
                                     <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1.5rem;">
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[2번 문항 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[2].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[2].output}</pre>
                                     </div>
                                     <div>
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[3번 문항 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[3].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockQuizzes[3].output}</pre>
                                     </div>
                                 </div>
                             `;
@@ -3587,7 +3473,7 @@
                         // 모든 병렬 처리 완료
                         setTimeout(() => {
                             startBtn.disabled = false;
-                            startBtn.innerHTML = '🚀 제미나이 행단위 병렬 과세특 생성 시작';
+                            startBtn.innerHTML = '제미나이 행단위 병렬 과세특 생성 시작';
                             
                             // 최종 결과 출력 영역에 3명 학생의 과세특 병렬 출력
                             studentOutputBox.style.display = 'block';
@@ -3595,15 +3481,15 @@
                                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                                     <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1rem;">
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[1번 행: 이지원 학생 생성 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[1].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[1].output}</pre>
                                     </div>
                                     <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1rem;">
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[2번 행: 박준서 학생 생성 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[2].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[2].output}</pre>
                                     </div>
                                     <div>
                                         <h4 style="color:var(--accent-purple); margin-bottom: 0.5rem;">[3번 행: 김민수 학생 생성 결과]</h4>
-                                        <pre style="background: #fbfaf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[3].output}</pre>
+                                        <pre style="background: #f6faf7; border: 1px solid var(--panel-border); padding: 1rem; border-radius: 6px; font-family: var(--font-code); font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap; color: var(--text-primary);">${mockStudentOutput[3].output}</pre>
                                     </div>
                                 </div>
                             `;
@@ -3664,11 +3550,44 @@
 
             navLi.forEach(li => {
                 li.classList.remove('active');
-                if (li.querySelector('a').getAttribute('href').substring(1) === current) {
+                const link = li.querySelector('a');
+                if ((link.dataset.section || link.getAttribute('href').substring(1)) === current) {
                     li.classList.add('active');
+                    li.parentElement.style.setProperty('--p', (li.offsetTop + li.offsetHeight / 2) + 'px');
                 }
             });
         });
+
+        // 주소에 절 이름을 달고 들어오면 글꼴과 그림이 자리 잡은 뒤 그 제목에 다시 맞춘다
+        (function () {
+            let moved = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+            const loaded = new Promise(done => { if (document.readyState === 'complete') { done(); } else { addEventListener('load', done, { once: true }); } });
+            loaded.then(() => document.fonts ? document.fonts.ready : null).then(() => {
+                const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (target && !moved) { target.scrollIntoView(); }
+                requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+            });
+        })();
+
+        // 좁은 화면의 메뉴 열고 닫기
+        (function () {
+            const bar = document.querySelector('.sidebar');
+            const toggle = bar.querySelector('.menu-toggle');
+            const set = open => { bar.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.textContent = open ? '닫기' : '메뉴'; };
+            toggle.addEventListener('click', () => set(!bar.classList.contains('open')));
+            bar.addEventListener('click', e => { if (e.target.closest('a')) { set(false); } });
+            document.addEventListener('click', e => { if (!bar.contains(e.target)) { set(false); } });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { set(false); toggle.focus(); } });
+        })();
+
+        // 흐름과 비교 막대는 화면에 들어올 때 한 번 그린다
+        (function () {
+            const items = document.querySelectorAll('.relay, .race');
+            if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('seen')); return; }
+            const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.35 });
+            items.forEach(el => io.observe(el));
+        })();
 
         // 5번 개념기반 탐구 수업·평가 설계 도우미 — 생성 파일 묶음별 필터 (독립 스코프)
         (function () {
@@ -3712,12 +3631,12 @@
             
             let htmlContent = "<!DOCTYPE html><html><head><title>" + title + "</title><meta charset='utf-8'>";
             htmlContent += "<style>";
-            htmlContent += "body { font-family: 'Consolas', 'Malgun Gothic', monospace; background-color: #fdfbf7; color: #2d2a29; padding: 2rem; line-height: 1.6; }";
-            htmlContent += ".header { font-family: 'Batang', serif; font-size: 1.5rem; font-weight: bold; border-bottom: 2px solid #8b6c56; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }";
-            htmlContent += ".copy-btn { background: #8b6c56; color: white; border: none; padding: 0.5rem 1rem; font-size: 0.9rem; cursor: pointer; border-radius: 4px; float: right; font-family: 'Malgun Gothic', sans-serif; }";
-            htmlContent += ".copy-btn:hover { background: #735743; }";
+            htmlContent += "body { font-family: 'Consolas', 'Malgun Gothic', monospace; background-color: #f6faf7; color: #17251d; padding: 2rem; line-height: 1.6; }";
+            htmlContent += ".header { font-family: 'Batang', serif; font-size: 1.5rem; font-weight: bold; border-bottom: 2px solid #0f6b45; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }";
+            htmlContent += ".copy-btn { background: #0f6b45; color: white; border: none; padding: 0.5rem 1rem; font-size: 0.9rem; cursor: pointer; border-radius: 4px; float: right; font-family: 'Malgun Gothic', sans-serif; }";
+            htmlContent += ".copy-btn:hover { background: #0f3d2e; }";
             htmlContent += "</style></head><body>";
-            htmlContent += "<button class='copy-btn' onclick='copyText()'>📋 프롬프트 복사하기</button>";
+            htmlContent += "<button class='copy-btn' onclick='copyText()'>프롬프트 복사하기</button>";
             htmlContent += "<div class='header'>" + title + "</div>";
             htmlContent += "<pre id='content-body' style='white-space: pre-wrap; word-break: break-all; font-family: inherit;'>" + content.trim() + "</pre>";
             htmlContent += "<script>";
@@ -3876,7 +3795,7 @@
 - **[정답 풀이]:** (정답인 이유를 중학생 눈높이에 맞춰 자료와 연관 지어 논리적이고 친절하게 설명)
 - **[오답 풀이]:** (나머지 오답 선택지들이 왜 틀렸는지 각각 명확하게 설명)
     </script>
-<!-- 8번 안내 영상 재생기: 기본 막대를 끄고 영상 '아래 바깥'에 막대를 둔다(영상에 새겨진 자막을 가리지 않게). JS 가 안 돌면 기본 막대가 그대로 남는다 -->
+<!-- 9번 안내 영상 재생기: 기본 막대를 끄고 영상 '아래 바깥'에 막대를 둔다(영상에 새겨진 자막을 가리지 않게). JS 가 안 돌면 기본 막대가 그대로 남는다 -->
 <script>
 (function () {
   var box = document.getElementById('eval-helper-player');
