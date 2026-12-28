@@ -921,6 +921,137 @@
             }
         }
 
+        /* 9번 대표 영상과 장면 이동. 보조 영상의 전용 조작 막대와 구분한다. */
+        #video-guide { scroll-margin-top: 1.25rem; }
+        #video-guide .section-header { margin-bottom: 1.5rem; }
+        #video-guide .install-ledger { word-break: keep-all; overflow-wrap: anywhere; }
+        #teacher-main-film { scroll-margin-top: 1rem; }
+        .film-topline, .film-info, .film-foot, .film-archive {
+            display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem;
+        }
+        .film-topline, .film-foot { justify-content: space-between; }
+        .film-topline { font-size: .9rem; color: var(--text-secondary); }
+        .film-info { gap: .6rem .85rem; }
+        .film-label {
+            display: inline-flex; align-items: center; gap: .5rem; padding: .34rem .85rem;
+            color: #fff; background: var(--board); font-weight: 700; border-radius: 2rem;
+        }
+        .film-label::before {
+            content: ""; border-left: .57rem solid var(--sun);
+            border-top: .36rem solid transparent; border-bottom: .36rem solid transparent;
+        }
+        .film-link {
+            display: inline-flex; align-items: center; gap: .45rem; color: var(--accent-purple);
+            font-weight: 700; text-decoration: underline; text-underline-offset: .24em;
+            text-decoration-color: #99b7a6; min-height: 2.35rem;
+        }
+        .film-link:hover { color: var(--board); text-decoration-color: currentColor; }
+        #teacher-film-title {
+            font-family: var(--font-title); font-weight: 900; color: var(--board);
+            font-size: clamp(1.45rem, 3.15cqw, 2.1rem); line-height: 1.42;
+            margin: .75rem 0 .55rem; letter-spacing: -.035em;
+        }
+        .film-intro { color: var(--text-secondary); margin: 0 0 1.3rem; line-height: 1.72; }
+        .film-layout {
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 29%);
+            gap: clamp(1rem, 2.15cqw, 1.5rem); align-items: center;
+        }
+        .film-screen {
+            position: relative; width: 100%; aspect-ratio: 16/9; min-height: 200px;
+            background: #0d2720; border-radius: 12px; overflow: hidden; scroll-margin-top: 1.25rem;
+        }
+        .film-screen :is(video, iframe) {
+            display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+            border: 0; object-fit: contain;
+        }
+        .film-screen:focus-within { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
+        /* 로컬 영상의 첫 화면은 큰 재생 단추 하나로 시작한다. */
+        .film-local-start {
+            position: absolute; inset: 0; display: grid; place-items: center;
+            border: 0; background: none; color: var(--board); width: 100%; cursor: pointer;
+        }
+        .film-local-start svg {
+            width: clamp(3.4rem, 6.3cqw, 4.7rem); height: auto; border-radius: 50%;
+            background: var(--sun); box-shadow: 0 3px 15px #10281f55;
+        }
+        .film-local-start:is(:focus-visible,:hover) svg { background: #ffdb74; }
+        .film-screen .film-fallback {
+            display: grid; height: 100%; place-content: center; padding: 1rem; text-align: center;
+            color: white; background: var(--board); text-underline-offset: .3em;
+        }
+        .film-chapters h4 {
+            margin: 0 0 .55rem; font-size: 1.02rem; font-family: var(--font-main);
+            color: var(--board); letter-spacing: -.02em;
+        }
+        .film-chapters ol { padding: 0; margin: 0; list-style: none; }
+        .film-chapters li { border-top: 1px solid var(--panel-border); }
+        .film-chapters a {
+            display: flex; gap: .72rem; align-items: center; font-size: .91rem;
+            min-height: clamp(2.65rem, 4.1cqw, 2.95rem); line-height: 1.4;
+            text-decoration: none; font-weight: 500; color: var(--text-primary);
+            padding: .45rem .15rem;
+        }
+        .film-chapters time {
+            font-family: var(--font-code), monospace; font-size: .84rem; font-weight: 700;
+            color: var(--accent-purple); font-variant-numeric: tabular-nums;
+        }
+        .film-chapters a::after {
+            content: ""; width: .42rem; height: .42rem; margin: 0 .3rem 0 auto;
+            border: solid #5d7d6c; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); flex: none;
+        }
+        .film-chapters a:is(:hover,:focus-visible) { background-color: #edf6ef; color: var(--board); }
+        .film-foot { margin-top: .7rem; font-size: .9rem; color: var(--text-secondary); }
+        .film-foot p { margin: 0; }
+        .film-more { border-top: 1px solid var(--panel-border); margin: 1.7rem 0 0; padding-top: 1.5rem; }
+        .film-more h3 { font-size: 1.2rem; margin: 0 0 1rem; color: var(--text-primary); }
+        #video-guide .install-doc-menu { grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: .85rem; }
+        .film-archive {
+            background: #faf8f2; border-radius: 9px; padding: .95rem 1.1rem; margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+        .film-archive .version-label {
+            background: #f4e5cc; color: #76451a; border-radius: 5px; padding: .2rem .6rem;
+            font-size: .8rem; font-weight: 700;
+        }
+        .film-archive > div { flex: 1 1 17rem; }
+        .film-archive a { text-underline-offset: .2em; color: var(--board); font-weight: 700; }
+        .film-archive p { margin: .3rem 0 0; font-size: .9rem; color: var(--text-secondary); }
+        #teacher-ebook { scroll-margin-top: 1.5rem; }
+        #teacher-ebook:target { outline: 3px solid var(--sun); outline-offset: 4px; }
+        @container (max-width: 850px) {
+            .film-layout { grid-template-columns: minmax(0, 1fr); }
+            .film-chapters ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 1.5rem; }
+            .film-chapters a { min-height: 2.85rem; }
+        }
+        @container (max-width: 640px) {
+            #video-guide .install-doc-menu, .film-chapters ol { grid-template-columns: minmax(0, 1fr); }
+            .film-topline, .film-foot { font-size: .85rem; gap: .3rem .7rem; }
+            #teacher-main-film { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+            #teacher-main-film > :is(h3, .film-intro, .film-layout, .film-foot) { grid-column: 1 / -1; }
+            #teacher-main-film .film-topline { display: contents; }
+            #teacher-main-film .film-info { display: contents; }
+            #teacher-main-film .film-label { grid-area: 1 / 1; justify-self: start; }
+            #teacher-main-film .film-topline .film-link { grid-area: 1 / 2; }
+            #teacher-main-film .film-info > span:last-child { grid-area: 2 / 1 / 3 / -1; margin-top: .5rem; }
+            #teacher-film-title { margin-top: .4rem; }
+            .film-intro { font-size: .96rem; margin-bottom: 1rem; }
+            .film-archive { gap: .55rem; }
+            .film-archive > div { flex-basis: 100%; }
+            .film-chapters a { min-height: 2.8rem; }
+        }
+        @media (max-width: 576px) {
+            .film-screen { width: calc(100% + 2rem); margin-inline: -1rem; border-radius: 0; }
+            .film-info { font-size: .81rem; gap: .5rem; }
+            .film-label { padding: .27rem .65rem; }
+            .film-topline .film-link { min-height: 2rem; }
+            .film-foot .film-link { min-height: 2.75rem; }
+        }
+        @media print {
+            .film-screen { display: none; }
+            .film-layout { display: block; }
+            #teacher-main-film .film-link[href^="https://youtu.be/"]::after { content: attr(href); }
+        }
+
         /* 9번: 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (이 페이지 안에서 바로 재생) */
         .guide-video {
             margin-top: 0.5rem;
@@ -3149,38 +3280,141 @@
             <section id="video-guide" class="install-guide">
                 <div class="section-header">
                     <h2><span class="no">9.</span>안내 영상 및 전자책</h2>
-                    <p>DRM AI와 올인원 도우미의 주요 활용 방법과 설정 가이드를 영상으로 쉽게 확인해 보세요.</p>
                 </div>
 
                 <div class="install-ledger">
-                    <div class="install-kicker">DRM AI 및 올인원 안내 영상 목록</div>
-                    <p class="install-summary">
-                        엑셀 DRM AI · 올인원 도우미 · 구글용 DRM AI를 한 번에 살펴보는 전체 합본 영상부터, 학생부 검토와 구글 메일 자동 발송을 위한 API 설정까지 핵심적인 업무 활용법을 순서대로 안내합니다.
-                        목록 아래에서는 올인원 교사도우미의 DRM평가업무도우미 안내 영상을 이 페이지에서 바로 재생할 수 있습니다.
-                    </p>
+                    <article id="teacher-main-film" aria-labelledby="teacher-film-title">
+                        <div class="film-topline">
+                            <div class="film-info">
+                                <span class="film-label">대표 영상</span>
+                                <span>약 10분 · 7개 교과 · 한국어 자막</span>
+                            </div>
+                            <a class="film-link" href="https://youtu.be/-eZljaXz0z4" target="_blank" rel="noopener">YouTube에서 보기 <span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+                        </div>
+                        <h3 id="teacher-film-title">수행평가 피드백부터 학생부 점검까지</h3>
+                        <p class="film-intro">올인원 교사 도우미로 평가 기준표를 만들고, DRM AI 엑셀 애드인으로 학생별 피드백을 정리해 보세요.</p>
+                        <div class="film-layout">
+                            <div id="teacher-film-player" class="film-screen">
+                                <iframe src="https://www.youtube-nocookie.com/embed/-eZljaXz0z4?playsinline=1&amp;rel=0"
+                                        title="DRM AI 엑셀 애드인과 올인원 교사 도우미 대표 영상 | 수행평가 피드백부터 학생부 점검까지"
+                                        width="960" height="540" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
+                            </div>
+                            <nav class="film-chapters" aria-labelledby="film-chapter-title">
+                                <h4 id="film-chapter-title">필요한 장면부터 보기</h4>
+                                <ol>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=0" data-start="0"><time datetime="PT0S">00:00</time>두 프로그램의 시작 위치</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=29" data-start="29"><time datetime="PT29S">00:29</time>영어 활동지와 평가 기준표</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=109" data-start="109"><time datetime="PT109S">01:49</time>IB 탐구와 제주 개발 논술</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=240" data-start="240"><time datetime="PT240S">04:00</time>수학 풀이 사진 병렬 처리</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=331" data-start="331"><time datetime="PT331S">05:31</time>국어 설문으로 문항 만들기</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=459" data-start="459"><time datetime="PT459S">07:39</time>문서 변환과 PDF 합치기</a></li>
+                                    <li><a href="https://youtu.be/-eZljaXz0z4?t=501" data-start="501"><time datetime="PT501S">08:21</time>학생부 점검과 쪽 추출</a></li>
+                                </ol>
+                            </nav>
+                        </div>
+                        <div class="film-foot">
+                            <p>영상 속 답안과 점수는 수업을 위한 가상 예시입니다.</p>
+                            <a class="film-link" href="#teacher-ebook">최신 버전 전자책으로 이동 <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+                    <script>
+                    (function () {
+                        const film = document.getElementById('teacher-main-film');
+                        const stage = film.querySelector('.film-screen');
+                        const frame = stage.querySelector('iframe');
+                        const embed = frame.src;
+                        let localVideo = null;
 
-                    <div class="install-doc-menu" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 2rem;">
-                        <a href="https://youtu.be/ir-ivnBtSsU" target="_blank" rel="noopener" style="grid-column: 1 / -1; background: #fff5f3; border-color: #d7e4dc; border-left: 4px solid var(--accent-cyan);">
-                            <span style="display: inline-block; background: rgba(194, 59, 48, 0.05); color: var(--accent-cyan); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem;">전체 합본</span>
-                            <strong>1. 엑셀DRM AI, 올인원, 구글용DRM AI 전체합본영상</strong>
-                            <span>영상 길이: 26분 | 엑셀 DRM AI, 올인원 교사 도우미, 구글용 DRM AI 세 서비스의 전체 흐름을 한 번에 살펴보는 종합 안내</span>
-                        </a>
-                        <a href="https://youtu.be/FFDI9ggSau8?si=je1gA8nHz3PK6c4V" target="_blank" rel="noopener">
-                            <strong>2. AI를 엑셀에서 사용하기(DRM AI)와 학교맞춤앱 안내</strong>
-                            <span>영상 길이: 10분 | DRM AI와 올인원 교사 도우미의 전반적인 개념과 기초 사용 방법 안내</span>
-                        </a>
-                        <a href="https://youtu.be/89lf19yvwMc?si=7qVqv_kWPDjSOVX8" target="_blank" rel="noopener">
-                            <strong>3. 올인원 도우미의 활용: 학생부 검토 시간 획기적으로 줄이기</strong>
-                            <span>영상 길이: 2분 | 생활기록부 검토 업무의 능률을 획기적으로 끌어올리는 실제 활용 팁</span>
-                        </a>
-                        <a href="https://youtu.be/xSLzVHgGgeI?si=eENjcGTALA68nt_z" target="_blank" rel="noopener">
-                            <strong>4. 올인원 도우미와 워드 활용: 학생부 아주 쉽게 검토하기</strong>
-                            <span>영상 길이: 2분 | 워드 프로그램 연동을 통한 학생부 오탈자 및 기재 금지어 신속 검사 방법</span>
-                        </a>
-                        <a href="https://youtu.be/XmNe6wfgmiU?si=3VNERBdLK7AHew2B" target="_blank" rel="noopener">
-                            <strong>5. 교사 올인원 도우미 구글 메일(Gmail) 자동 연결 설정 완벽 가이드</strong>
-                            <span>영상 길이: 6분 | 자동 이메일 발송 기능을 사용하기 위한 구글 API 설정 및 연동법 해설</span>
-                        </a>
+                        // PC에서 HTML을 직접 열면 브라우저가 유튜브에 출처를 보내지 못한다.
+                        // 같은 자막 포함본을 안내영상 폴더에서 읽고, 파일이 없으면 공식 영상으로 연결한다.
+                        if (location.protocol === 'file:') {
+                            const video = document.createElement('video');
+                            localVideo = video;
+                            const startButton = document.createElement('button');
+                            startButton.type = 'button';
+                            startButton.className = 'film-local-start';
+                            startButton.setAttribute('aria-label', '대표 영상 재생');
+                            startButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 64 64"><path fill="currentColor" d="M25 17v30l24-15z"/></svg>';
+                            function showControls() {
+                                const fromButton = document.activeElement === startButton;
+                                video.controls = true;
+                                startButton.remove();
+                                if (fromButton) video.focus({ preventScroll: true });
+                            }
+                            video.addEventListener('play', showControls, { once: true });
+                            startButton.addEventListener('click', function () { video.play().catch(showControls); });
+                            video.playsInline = true;
+                            video.preload = 'metadata';
+                            video.poster = '안내영상/DRM_AI_올인원_7개교과_표지.jpg';
+                            video.setAttribute('aria-label', frame.title);
+                            video.addEventListener('error', function () {
+                                localVideo = null;
+                                const link = film.querySelector('.film-topline a').cloneNode(false);
+                                link.className = 'film-fallback';
+                                link.textContent = '이 PC에 영상 파일이 없거나 재생할 수 없습니다. YouTube에서 열기 ↗';
+                                stage.replaceChildren(link);
+                            }, { once: true });
+                            video.src = '안내영상/DRM_AI_올인원_7개교과_자막포함.mp4';
+                            stage.replaceChildren(video, startButton);
+                        }
+
+                        film.querySelector('.film-chapters').addEventListener('click', function (event) {
+                            const chapter = event.target.closest('a[data-start]');
+                            if (!chapter || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                            const seconds = Number(chapter.dataset.start);
+                            if (location.protocol === 'file:' && !localVideo) return;
+                            event.preventDefault();
+                            const other = document.querySelector('#eval-helper-player video');
+                            if (other && !other.paused) other.pause();
+                            if (localVideo) {
+                                localVideo.currentTime = seconds;
+                                localVideo.play().catch(function () { /* 자동 재생 제한 시 기본 재생 버튼을 쓴다. */ });
+                            } else {
+                                // 사용자 선택 때만 시작하고, 이전 영상 소리와 브라우저 뒤로 가기 이력을 남기지 않는다.
+                                const next = frame.cloneNode(false);
+                                const url = new URL(embed);
+                                url.searchParams.set('start', seconds);
+                                url.searchParams.set('autoplay', '1');
+                                next.loading = 'eager';
+                                next.src = url.href;
+                                stage.replaceChildren(next);
+                            }
+                            const box = stage.getBoundingClientRect();
+                            const top = window.matchMedia('(max-width: 992px)').matches ? 76 : 0;
+                            if (box.top < top || box.bottom > window.innerHeight) stage.scrollIntoView({ block: 'start' });
+                        });
+                    }());
+                    </script>
+
+
+                    <div class="film-more">
+                        <h3>업무별로 더 살펴보기</h3>
+                        <div class="install-doc-menu">
+                            <a href="https://youtu.be/FFDI9ggSau8?si=je1gA8nHz3PK6c4V" target="_blank" rel="noopener">
+                                <strong>엑셀에서 DRM AI 시작하기 · 10분</strong>
+                                <span>엑셀에서 AI를 쓰는 방법과 학교맞춤앱의 기본 기능을 소개합니다.</span>
+                            </a>
+                            <a href="https://youtu.be/89lf19yvwMc?si=7qVqv_kWPDjSOVX8" target="_blank" rel="noopener">
+                                <strong>올인원으로 학생부 검토하기 · 2분</strong>
+                                <span>학생부에서 다시 읽을 표현을 빠르게 찾는 방법을 살펴봅니다.</span>
+                            </a>
+                            <a href="https://youtu.be/xSLzVHgGgeI?si=eENjcGTALA68nt_z" target="_blank" rel="noopener">
+                                <strong>Word 학생부 파일 점검하기 · 2분</strong>
+                                <span>워드로 작성한 학생부에서 오탈자와 기재 금지어를 확인합니다.</span>
+                            </a>
+                            <a href="https://youtu.be/XmNe6wfgmiU?si=3VNERBdLK7AHew2B" target="_blank" rel="noopener">
+                                <strong>Gmail 자동 발송 설정하기 · 6분</strong>
+                                <span>구글 API를 설정하고 올인원 교사 도우미에 메일을 연결합니다.</span>
+                            </a>
+                        </div>
+                        <div class="film-archive">
+                            <span class="version-label">이전 버전 · 26분</span>
+                            <div>
+                                <a href="https://youtu.be/ir-ivnBtSsU" target="_blank" rel="noopener">엑셀 DRM AI · 올인원 · 구글용 DRM AI 합본 영상 <span aria-hidden="true">↗</span><span class="sr-only">(이전 버전, 새 창)</span></a>
+                                <p>이 영상은 이전 버전으로 촬영해 지금과 화면이나 메뉴가 다를 수 있습니다. 최신 버전의 기능과 사용 순서는 <a href="#teacher-ebook">아래 전자책</a>에서 확인하세요.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- 올인원 교사도우미 - DRM평가업무도우미 안내 영상 (바로 재생) -->
@@ -3230,11 +3464,11 @@
                         </p>
                     </div>
 
-                    <!-- 맺음말 및 행동촉구 -->
-                    <div class="cta-section">
+                    <!-- 전자책 버튼은 기존 안내 주소 한 곳에서 관리한다. -->
+                    <div class="cta-section" id="teacher-ebook" tabindex="-1" role="region" aria-labelledby="teacher-ebook-title">
                         <img src="site-img/haesol_bori.webp" width="560" height="809" loading="lazy" alt="">
-                        <h3>혁신적인 스마트 교무실, 지금 바로 함께 만들어 볼까요?</h3>
-                        <p>학교의 보안을 지키면서 AI 기능을 최대로 사용할 수 있는 최선의 파트너. 위 안내 영상들과 DRM AI 설치·업데이트 안내, 40분 실습 시뮬레이터를 확인한 뒤, 교사용 연수 자료로 실제 활용 흐름까지 이어서 살펴보세요.</p>
+                        <h3 id="teacher-ebook-title">최신 버전은 전자책에서 확인하세요</h3>
+                        <p>영상과 화면이 다르면 전자책에서 DRM AI 엑셀 애드인과 올인원 교사 도우미의 버전을 먼저 확인하세요. 최신 메뉴 위치와 설정 순서를 보면서 내 수업에 필요한 기능을 따라 해 보세요.</p>
                         <a class="cta" href="https://drive.google.com/file/d/18_2LmY77oCcXnjhQ_4EVbMIn5KuxF_T0/view?usp=sharing" target="_blank" rel="noopener" title="새 창(탭)에서 열립니다">교사용 스마트 연수 전자책 열기&nbsp;<span aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
                     </div>
                 </div>
