@@ -3295,7 +3295,7 @@
                         <p class="film-intro">올인원 교사 도우미로 평가 기준표를 만들고, DRM AI 엑셀 애드인으로 학생별 피드백을 정리해 보세요.</p>
                         <div class="film-layout">
                             <div id="teacher-film-player" class="film-screen">
-                                <iframe src="https://www.youtube-nocookie.com/embed/-eZljaXz0z4?playsinline=1&amp;rel=0"
+                                <iframe src="https://www.youtube-nocookie.com/embed/-eZljaXz0z4?playsinline=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fdhsy3206.github.io"
                                         title="DRM AI 엑셀 애드인과 올인원 교사 도우미 대표 영상 | 수행평가 피드백부터 학생부 점검까지"
                                         width="960" height="540" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                                         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
@@ -3323,8 +3323,79 @@
                         const film = document.getElementById('teacher-main-film');
                         const stage = film.querySelector('.film-screen');
                         const frame = stage.querySelector('iframe');
-                        const embed = frame.src;
+                        const embed = new URL(frame.src);
                         let localVideo = null;
+                        let player = null;
+                        const otherPlayer = () => document.querySelector('#eval-helper-player video');
+                        function pauseOther() {
+                            const other = otherPlayer();
+                            if (other && !other.paused) other.pause();
+                        }
+
+                        // 장면을 고를 때마다 같은 영상의 재생 위치만 바꾼다.
+                        let pending = null;
+                        let timer;
+                        let unavailable = false;
+                        const openOnYouTube = film.querySelector('.film-topline a');
+                        function playPending() {
+                            if (pending === null) return;
+                            clearTimeout(timer);
+                            if (player) {
+                                player.seekTo(pending, true);
+                                player.playVideo();
+                            } else if (unavailable) {
+                                // 제어 API를 불러오지 못해도 표준 내장 영상의 시작 시각을 지정할 수 있다.
+                                const next = frame.cloneNode(false);
+                                next.removeAttribute('id');
+                                const url = new URL(embed);
+                                url.searchParams.delete('enablejsapi');
+                                url.searchParams.set('start', pending);
+                                url.searchParams.set('autoplay', '1');
+                                next.loading = 'eager';
+                                next.src = url.href;
+                                stage.replaceChildren(next);
+                            } else {
+                                timer = setTimeout(useBasicPlayer, 3000);
+                                return;
+                            }
+                            pending = null;
+                        }
+                        function useBasicPlayer() {
+                            if (player) return;
+                            unavailable = true;
+                            playPending();
+                        }
+                        // 첫 영상이 로드될 때만 공식 API를 연결한다. 기존 페이지의 준비 알림을 보존한다.
+                        function connect() {
+                            function initPlayer() {
+                                if (!frame.isConnected || unavailable) return;
+                                new YT.Player(frame, {
+                                    host: 'https://www.youtube-nocookie.com',
+                                    events: {
+                                        onReady: function (event) {
+                                            if (unavailable) return;
+                                            player = event.target;
+                                            playPending();
+                                        },
+                                        onStateChange: function (event) {
+                                            if (event.data === 1) pauseOther();
+                                        }
+                                    }
+                                });
+                            }
+                            if (window.YT && YT.Player) { initPlayer(); return; }
+                            const previous = window.onYouTubeIframeAPIReady;
+                            window.onYouTubeIframeAPIReady = function () {
+                                try { if (typeof previous === 'function') previous(); }
+                                finally { initPlayer(); }
+                            };
+                            if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
+                            const api = document.createElement('script');
+                            api.async = true;
+                            api.src = 'https://www.youtube.com/iframe_api';
+                            api.addEventListener('error', useBasicPlayer, { once: true });
+                            document.head.appendChild(api);
+                        }
 
                         // PC에서 HTML을 직접 열면 브라우저가 유튜브에 출처를 보내지 못한다.
                         // 같은 자막 포함본을 안내영상 폴더에서 읽고, 파일이 없으면 공식 영상으로 연결한다.
@@ -3356,8 +3427,22 @@
                                 stage.replaceChildren(link);
                             }, { once: true });
                             video.src = '안내영상/DRM_AI_올인원_7개교과_자막포함.mp4';
+                            video.addEventListener('play', pauseOther);
                             stage.replaceChildren(video, startButton);
+                        } else {
+                            frame.addEventListener('load', connect, { once: true });
+                            if (embed.searchParams.get('origin') !== location.origin) {
+                                embed.searchParams.set('origin', location.origin);
+                                frame.src = embed.href;
+                            }
                         }
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const other = otherPlayer();
+                            if (other) other.addEventListener('play', function () {
+                                if (localVideo) localVideo.pause();
+                                if (player) player.pauseVideo();
+                            });
+                        }, { once: true });
 
                         film.querySelector('.film-chapters').addEventListener('click', function (event) {
                             const chapter = event.target.closest('a[data-start]');
@@ -3365,20 +3450,14 @@
                             const seconds = Number(chapter.dataset.start);
                             if (location.protocol === 'file:' && !localVideo) return;
                             event.preventDefault();
-                            const other = document.querySelector('#eval-helper-player video');
-                            if (other && !other.paused) other.pause();
+                            pauseOther();
+                            openOnYouTube.href = chapter.href;
                             if (localVideo) {
                                 localVideo.currentTime = seconds;
                                 localVideo.play().catch(function () { /* 자동 재생 제한 시 기본 재생 버튼을 쓴다. */ });
                             } else {
-                                // 사용자 선택 때만 시작하고, 이전 영상 소리와 브라우저 뒤로 가기 이력을 남기지 않는다.
-                                const next = frame.cloneNode(false);
-                                const url = new URL(embed);
-                                url.searchParams.set('start', seconds);
-                                url.searchParams.set('autoplay', '1');
-                                next.loading = 'eager';
-                                next.src = url.href;
-                                stage.replaceChildren(next);
+                                pending = seconds;
+                                playPending();
                             }
                             const box = stage.getBoundingClientRect();
                             const top = window.matchMedia('(max-width: 992px)').matches ? 76 : 0;
