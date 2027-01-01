@@ -1,0 +1,3 @@
+# 공개 안내서는 Drive에서만 열고 기존 주소에는 안내용 HTML만 둡니다.
+/classboard/**/*.pdf
+!/classboard/**/*.pdf/
