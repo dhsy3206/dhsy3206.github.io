@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, noarchive">
 <meta name="referrer" content="no-referrer">
-<title>교실 협업 보드 학생용 설명서 1.18.0 | PDF 보기</title>
+<title>교실 협업 보드 종합 설명서 · 학생용 | PDF 보기</title>
 <link rel="canonical" href="https://drive.google.com/file/d/1pruULJ7sEwAieBAszZydA1TJtK-6ucef/view?usp=sharing">
 <style>
 body{margin:0;color:#142d36;font:1.05rem/1.8 "Malgun Gothic",sans-serif;word-break:keep-all;background:white}
@@ -13,13 +13,14 @@ small{color:#286359;font-weight:700}h1{font-size:clamp(1.45rem,5vw,2rem);line-he
 p{color:#42545b}a{display:inline-block;padding:.65rem 1rem;border-radius:6px;background:#105c51;color:white;text-decoration:none;font-weight:700}a:focus-visible{outline:3px solid #0f3556;outline-offset:4px}
 </style>
 </head><body><main>
-<small>PDF 17쪽　·　보기 전용</small>
-<h1>교실 협업 보드 학생용 설명서 1.18.0</h1>
+<small>PDF 18쪽　·　보기 전용</small>
+<h1>교실 협업 보드 종합 설명서 · 학생용</h1>
 <p>Google Drive에서 설명서를 엽니다. 자동으로 열리지 않으면 아래 버튼을 누르세요.</p>
 <a href="https://drive.google.com/file/d/1pruULJ7sEwAieBAszZydA1TJtK-6ucef/view?usp=sharing">설명서 보기 ↗</a></main>
 <script>
 const link = document.querySelector("main a");
 const p = /^#page=([1-9][0-9]{0,2})$/.exec(location.hash);
-if (p && Number(p[1]) <= 17) link.hash = "page=" + p[1];
+const pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18];
+if (p && pages[Number(p[1])-1]) link.hash = "page=" + pages[Number(p[1])-1];
 location.replace(link.href);
 </script></body></html>
